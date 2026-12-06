@@ -1,5 +1,5 @@
 import { person } from "../lib/chars.js"
-import { logoSign } from "../lib/logos.js"
+import { logoSign, markWidth } from "../lib/logos.js"
 import { canvas, drift, g, h, rng, shade, specks, stars } from "../_shared/lib/svg.js"
 
 export const id = "ai-city"
@@ -13,7 +13,7 @@ const PEOPLE = [
 ]
 const TOWERS = [
   { x: 2330, w: 380, h: 560, logo: "openai", tint: "#5fd0ff" },
-  { x: 2930, w: 460, h: 740, logo: "anthropic", tint: "#ffb36b" },
+  { x: 2930, w: 460, h: 680, logo: "anthropic", tint: "#ffb36b" },
   { x: 3540, w: 380, h: 620, logo: "google", tint: "#7dff9a" },
 ]
 
@@ -100,7 +100,10 @@ function tower(c, { x, w, h: hh, logo, tint }, r) {
     }
   }
   const fans = [fan(left + w * 0.28, top - 18, 30), fan(left + w * 0.62, top - 18, 30)]
-  const light = h("circle", { cx: x + w * 0.38, cy: top - 140, r: 9, fill: "#ff3b4f" })
+  const light = h("circle", { cx: x + w * 0.44, cy: top - 140, r: 9, fill: "#ff3b4f" })
+  // Rooftop sign sized so the brand reads like a subtitle on a phone (mark 80 px, name ~50 px).
+  const signH = 134
+  const signW = markWidth(logo, signH * 0.6) + 72
   const body = g({ class: "tower" },
     h("path", { d: `M${x - w * 0.3},${top} L${x - w * 0.9},-200 H${x + w * 0.9} L${x + w * 0.3},${top} Z`, fill: c.linear([[0, tint, 0], [1, tint, 0.22]]) }),
     c.glow(x, GROUND - hh * 0.4, w * 1.3, tint, 0.3),
@@ -111,10 +114,10 @@ function tower(c, { x, w, h: hh, logo, tint }, r) {
     h("path", { d: `M${left + 14},${top + 14} H${left + w * 0.6}`, stroke: "#6d60cc", "stroke-width": 8, "stroke-linecap": "round" }),
     h("rect", { x: left + 10, y: top - 40, width: w - 20, height: 44, rx: 10, fill: "#2a2068" }),
     ...fans.map((f) => f.root),
-    h("rect", { x: x + w * 0.38 - 4, y: top - 136, width: 8, height: 96, fill: "#2a2068" }),
-    c.glow(x + w * 0.38, top - 140, 40, "#ff3b4f", 0.6),
+    h("rect", { x: x + w * 0.44 - 4, y: top - 136, width: 8, height: 96, fill: "#2a2068" }),
+    c.glow(x + w * 0.44, top - 140, 40, "#ff3b4f", 0.6),
     light,
-    g({ transform: `translate(${x - w * 0.15} ${top - 110})` }, logoSign(logo, Math.min(w * 0.78, 330), 92)),
+    g({ transform: `translate(${x - w * 0.12} ${top - 120})` }, logoSign(logo, signW, signH, { mark: 0.6 })),
   )
   gsap.set(body, { svgOrigin: `${x} ${GROUND}` })
   return { body, fans, light }

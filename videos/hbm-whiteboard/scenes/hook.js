@@ -54,27 +54,32 @@ export function build({ tl, at, el }) {
   b.ink.append(...r.washes, tagWash, cloudWash, ...r.outline, r.pupils, r.smile, r.shock, r.brows, ...tag, label, price, strike, price2, arrow, ...thought, ai)
   gsap.set([r.pupils, r.smile], { opacity: 0 })
 
-  // Line 1: "Kok harga RAM naik terus, ya?"
-  let t = p.draw(r.outline, at(0.15), 1.05)
-  tl.fromTo([r.pupils, r.smile], { opacity: 0 }, { opacity: 1, duration: 0.15, immediateRender: false }, t)
-  p.wash(r.washes, t + 0.1)
-  t = p.draw(tag, t + 0.05, 0.35)
-  p.wash([tagWash], t)
-  t = p.write([label, price], t, 0.5)
-  t = p.draw([strike], t + 0.05, 0.15)
-  tl.to(r.pupils, { x: 12, y: 4, duration: 0.2, ease: "power2.out" }, t)
-  tl.set(r.smile, { opacity: 0 }, t + 0.1)
-  tl.set(r.shock, { opacity: 1 }, t + 0.1)
-  t = p.write([price2], t + 0.05, 0.4)
-  t = p.draw([arrow], t, 0.25)
-  p.away(t + 0.05)
+  // The hand draws what the line is about (body, eyes, prices, strike); details ink themselves in.
+  const [body, ...rest] = r.outline
+  const eyes = rest.slice(5, 7)
+  const details = [...rest.slice(0, 5), ...rest.slice(7)]
 
-  // Line 2: "Jangan-jangan... gara-gara AI?"
-  t = p.draw([r.brows], at(3.45), 0.2)
-  tl.to(r.pupils, { x: -6, y: -14, duration: 0.25, ease: "power2.out" }, t)
-  t = p.draw(thought, t + 0.05, 0.6)
+  // Line 1: "Kok harga RAM naik terus, ya?"
+  let t = p.draw([body, ...eyes], at(0.15), 0.85)
+  p.ink(details, t - 0.05, 0.45)
+  tl.fromTo([r.pupils, r.smile], { opacity: 0 }, { opacity: 1, duration: 0.15, immediateRender: false }, t)
+  p.wash(r.washes, t + 0.15)
+  p.ink(tag, t, 0.35)
+  p.wash([tagWash], t + 0.3)
+  t = p.write([label, price], t, 0.9)
+  t = p.draw([strike], t + 0.05, 0.35)
+  tl.to(r.pupils, { x: 12, y: 4, duration: 0.2, ease: "power2.out" }, t - 0.1)
+  tl.set(r.smile, { opacity: 0 }, t)
+  tl.set(r.shock, { opacity: 1 }, t)
+  t = p.write([price2], t + 0.05, 0.65)
+  p.ink([arrow], t - 0.05, 0.3)
+
+  // Line 2: "Jangan-jangan... gara-gara AI?" The hand stays on the board and leads into the thought.
+  p.ink([r.brows], at(3.45), 0.2)
+  tl.to(r.pupils, { x: -6, y: -14, duration: 0.25, ease: "power2.out" }, at(3.5))
+  t = p.draw(thought, at(3.55), 0.8)
   p.wash([cloudWash], t)
-  t = p.write([ai], t, 0.4)
+  t = p.write([ai], t, 0.5)
   p.away(t + 0.1)
 
   gsap.set(b.cam, { svgOrigin: "960 540" })

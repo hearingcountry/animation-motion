@@ -58,10 +58,19 @@ function handArt() {
   )
 }
 
-/** Marker stroke (path d), not drawn until `draw` reveals it. */
+/**
+ * Marker stroke (path d), not drawn until `draw` reveals it. Several subpaths (absolute `M`)
+ * become a group of one path each, so the hand lifts between them (a dash reveal restarts on
+ * every subpath of a single path).
+ */
 export function stroke(d, { color = INK, width = 6, dash } = {}) {
-  return h("path", { d, fill: "none", stroke: color, "stroke-width": width, "stroke-linecap": "round", "stroke-linejoin": "round", "stroke-dasharray": dash, "data-dash": dash })
+  const one = (dd) => h("path", { d: dd, fill: "none", stroke: color, "stroke-width": width, "stroke-linecap": "round", "stroke-linejoin": "round", "stroke-dasharray": dash, "data-dash": dash })
+  const parts = d.trim().split(/(?=M)/).filter((s) => s.trim())
+  return parts.length > 1 ? g({ class: "strokes" }, ...parts.map(one)) : one(d)
 }
+
+// Strokes as single paths (groups from `stroke` opened up).
+const flat = (paths) => paths.flatMap((p) => (p.tagName === "g" ? [...p.querySelectorAll("path")] : [p]))
 
 /** Rounded rectangle as one path, starting top-left, clockwise. */
 export function rr(x, y, w, hh, r = 16) {
@@ -88,79 +97,140 @@ export function hand(x, y, value, { size = 64, color = INK, weight = 700, anchor
 
 let clipN = 0
 
+const STROKE_EASE = "power1.inOut"
+
+// Time fraction at which STROKE_EASE reaches progress s.
+function inverseEase(s) {
+  const ease = gsap.parseEase(STROKE_EASE)
+  let lo = 0
+  let hi = 1
+  for (let i = 0; i < 24; i++) {
+    const mid = (lo + hi) / 2
+    if (ease(mid) < s) lo = mid
+    else hi = mid
+  }
+  return (lo + hi) / 2
+}
+
 /**
  * Timeline helpers bound to one board. Each call returns the time it ends,
  * so a scene reads as a script: `t = pen.draw([...], t, 0.8)`.
  */
 export function pen(tl, b) {
   const r = rng(11)
-  let pos = { x: 2300, y: 1300 }
+  let pos = { x: gsap.getProperty(b.hand, "x"), y: gsap.getProperty(b.hand, "y") }
+  // When the hand's last tween ends; a new move never starts before it, so moves never fight.
+  let free = -Infinity
+  // Off the board (start, or after `away`): the next reach enters from just outside the frame.
+  let offstage = true
 
   const toCam = (el) => b.cam.getCTM().inverse().multiply(el.getCTM())
+  const dist = (a, c) => Math.hypot(a.x - c.x, a.y - c.y)
+  // Spacing follows distance: a long reach takes longer than a hop to the next letter.
+  const reachTime = (a, c) => Math.min(0.55, 0.14 + dist(a, c) / 2600)
+  const hopTime = (a, c) => Math.min(0.45, 0.04 + dist(a, c) / 1800)
 
-  function move(to, t, d) {
-    tl.fromTo(b.hand, { x: pos.x, y: pos.y }, { x: to.x, y: to.y, duration: d, ease: "power1.inOut", immediateRender: false }, t)
+  function move(to, t, d, ease = "power2.inOut") {
+    tl.fromTo(b.hand, { x: pos.x, y: pos.y }, { x: to.x, y: to.y, duration: d, ease, immediateRender: false }, t)
     pos = to
+    free = t + d
   }
 
+  // The tip eases into and out of every stroke (STROKE_EASE). Seeks skip onUpdate, so instead of
+  // a progress proxy the time between samples follows the inverse of the ease.
   function follow(points, t, d) {
-    const step = d / Math.max(1, points.length - 1)
-    for (let i = 1; i < points.length; i++) {
-      tl.fromTo(b.hand, { x: points[i - 1].x, y: points[i - 1].y }, { x: points[i].x, y: points[i].y, duration: step, ease: "none", immediateRender: false }, t + step * (i - 1))
+    const n = points.length - 1
+    const at = (k) => t + d * inverseEase(k / n)
+    for (let i = 1; i <= n; i++) {
+      tl.fromTo(b.hand, { x: points[i - 1].x, y: points[i - 1].y }, { x: points[i].x, y: points[i].y, duration: at(i) - at(i - 1), ease: "none", immediateRender: false }, at(i - 1))
     }
-    pos = points[points.length - 1]
+    pos = points[n]
+    free = t + d
+  }
+
+  function reveal(p, at, dd) {
+    // Dashed strokes cannot use the dash-offset reveal; they fade in along the hand instead.
+    if (p.dataset.dash) {
+      gsap.set(p, { opacity: 0 })
+      tl.fromTo(p, { opacity: 0 }, { opacity: 1, duration: dd, ease: STROKE_EASE, immediateRender: false }, at)
+      return
+    }
+    // Hidden until its turn: round caps and dot strokes (`h0.1`) show even at full dash offset.
+    const len = p.getTotalLength()
+    gsap.set(p, { strokeDasharray: `${len} ${len}`, strokeDashoffset: len, opacity: 0 })
+    tl.set(p, { opacity: 1 }, at)
+    tl.fromTo(p, { strokeDashoffset: len }, { strokeDashoffset: 0, duration: dd, ease: STROKE_EASE, immediateRender: false }, at)
+  }
+
+  /**
+   * Plans the hand over segments (each a list of points plus a weight) so the
+   * whole call still ends at t + d. The first reach is led in before t when
+   * the hand is idle, so the tip lands on the first point right at t.
+   * Returns [start, duration] of each segment's drawing.
+   */
+  function route(segs, t, d) {
+    const target = segs[0].pts[0]
+    // An entrance starts below-right of the target (the tip is the hand's top-left point, so
+    // +1000 y keeps the whole hand out of frame) and decelerates onto the first point.
+    // No room to enter before t (the film's first moments): the hand is already poised on the first point.
+    if (offstage && t - 0.5 < 0 && free === -Infinity) {
+      pos = target
+      gsap.set(b.hand, { x: pos.x, y: pos.y })
+      offstage = false
+    }
+    const first = offstage ? 0.5 : reachTime(pos, target)
+    const start = Math.max(free, t - first, 0)
+    if (offstage) {
+      pos = { x: target.x + 600, y: target.y + 1000 }
+      tl.set(b.hand, { x: pos.x, y: pos.y }, start)
+    }
+    move(target, start, first, offstage ? "power3.out" : "power2.inOut")
+    offstage = false
+    let hops = segs.slice(1).map((s, i) => hopTime(segs[i].pts[segs[i].pts.length - 1], s.pts[0]))
+    // Travel may take at most 40% of what is left; drawing keeps the rest.
+    const left = t + d - (start + first)
+    const travel = hops.reduce((a, c) => a + c, 0)
+    if (travel > 0.4 * left) hops = hops.map((x) => (x * 0.4 * left) / travel)
+    const work = Math.max(0.05, left - hops.reduce((a, c) => a + c, 0))
+    const weight = segs.reduce((a, s) => a + s.w, 0)
+    let at = start + first
+    return segs.map((s, i) => {
+      if (i > 0) {
+        move(s.pts[0], at, hops[i - 1])
+        at += hops[i - 1]
+      }
+      const dd = (work * s.w) / weight
+      const slot = [at, dd]
+      follow(s.pts, at, dd)
+      at += dd
+      return slot
+    })
   }
 
   return {
-    /** Reveal strokes one after another over `d` seconds, hand on the tip. */
-    draw(paths, t, d) {
-      const hop = 0.07
-      const lens = paths.map((p) => p.getTotalLength())
-      const total = lens.reduce((a, b) => a + b, 0)
-      const drawTime = Math.max(0.05, d - hop * paths.length)
-      let at = t
-      paths.forEach((p, i) => {
-        const len = lens[i]
-        const dd = (drawTime * len) / total
+    /** Reveal strokes one after another, ending at t + d, hand on the tip. */
+    draw(strokes, t, d) {
+      const paths = flat(strokes)
+      const segs = paths.map((p) => {
+        const len = p.getTotalLength()
         const m = toCam(p)
         const n = Math.max(2, Math.ceil(len / 36))
         const pts = Array.from({ length: n + 1 }, (_, k) => {
           const q = p.getPointAtLength((len * k) / n)
           return new DOMPoint(q.x, q.y).matrixTransform(m)
         })
-        move(pts[0], at, hop)
-        at += hop
-        // Dashed strokes cannot use the dash-offset reveal; they fade in along the hand instead.
-        if (p.dataset.dash) {
-          gsap.set(p, { opacity: 0 })
-          tl.fromTo(p, { opacity: 0 }, { opacity: 1, duration: dd, ease: "none", immediateRender: false }, at)
-        } else {
-          // Hidden until its turn: round caps and dot strokes (`h0.1`) show even at full dash offset.
-          gsap.set(p, { strokeDasharray: `${len} ${len}`, strokeDashoffset: len, opacity: 0 })
-          tl.set(p, { opacity: 1 }, at)
-          tl.fromTo(p, { strokeDashoffset: len }, { strokeDashoffset: 0, duration: dd, ease: "none", immediateRender: false }, at)
-        }
-        follow(pts, at, dd)
-        at += dd
+        return { pts, w: Math.max(len, 1) }
       })
-      return at
+      route(segs, t, d).forEach(([at, dd], i) => reveal(paths[i], at, dd))
+      return t + d
     },
 
-    /** Write handwritten text groups (from `hand()`) left to right. */
+    /** Write handwritten text groups (from `hand()`) left to right, ending at t + d. */
     write(groups, t, d) {
       const texts = groups.map((gr) => gr.querySelector("text"))
       const boxes = texts.map((txt) => txt.getBBox())
-      const total = boxes.reduce((a, bb) => a + bb.width, 0)
-      const hop = 0.07
-      const writeTime = Math.max(0.05, d - hop * groups.length)
-      let at = t
-      groups.forEach((gr, i) => {
+      const segs = groups.map((gr, i) => {
         const bb = boxes[i]
-        const dd = (writeTime * bb.width) / total
-        const id = `clip-${clipN++}`
-        const rect = h("rect", { x: bb.x - 4, y: bb.y - 20, width: 0, height: bb.height + 40 })
-        gr.prepend(h("clipPath", { id, clipPathUnits: "userSpaceOnUse" }, rect))
-        gr.setAttribute("clip-path", `url(#${id})`)
         const m = toCam(texts[i])
         const n = Math.max(2, Math.ceil(bb.width / 26))
         const pts = Array.from({ length: n + 1 }, (_, k) => {
@@ -168,13 +238,29 @@ export function pen(tl, b) {
           const y = bb.y + bb.height * (0.45 + (k % 2 ? 0.22 : -0.12) + (r() - 0.5) * 0.1)
           return new DOMPoint(x, y).matrixTransform(m)
         })
-        move(pts[0], at, hop)
-        at += hop
-        tl.fromTo(rect, { attr: { width: 0 } }, { attr: { width: bb.width + 12 }, duration: dd, ease: "none", immediateRender: false }, at)
-        follow(pts, at, dd)
-        at += dd
+        return { pts, w: bb.width }
       })
-      return at
+      route(segs, t, d).forEach(([at, dd], i) => {
+        const bb = boxes[i]
+        const id = `clip-${clipN++}`
+        const rect = h("rect", { x: bb.x - 4, y: bb.y - 20, width: 0, height: bb.height + 40 })
+        groups[i].prepend(h("clipPath", { id, clipPathUnits: "userSpaceOnUse" }, rect))
+        groups[i].setAttribute("clip-path", `url(#${id})`)
+        tl.fromTo(rect, { attr: { width: 0 } }, { attr: { width: bb.width + 12 }, duration: dd, ease: STROKE_EASE, immediateRender: false }, at)
+      })
+      return t + d
+    },
+
+    /**
+     * Secondary strokes that ink themselves in without the hand, staggered over d seconds.
+     * Use it for details the voice does not point at, so the hand's time goes to what matters.
+     */
+    ink(strokes, t, d = 0.4) {
+      const paths = flat(strokes)
+      const each = Math.max(0.12, d * 0.55)
+      const gap = paths.length > 1 ? (d - each) / (paths.length - 1) : 0
+      paths.forEach((p, i) => reveal(p, t + gap * i, each))
+      return t + d
     },
 
     /** Fade in marker washes (from `fillShape`) without the hand. */
@@ -183,9 +269,10 @@ export function pen(tl, b) {
       return t + d
     },
 
-    /** Hand leaves to the bottom-right of the current view. */
-    away(t, d = 0.35) {
-      move({ x: pos.x + 700, y: pos.y + 700 }, t, d)
+    /** Hand leaves to the bottom-right of the current view, accelerating out. */
+    away(t, d = 0.45) {
+      move({ x: pos.x + 600, y: pos.y + 1000 }, Math.max(free, t), d, "power2.in")
+      offstage = true
       return t + d
     },
   }

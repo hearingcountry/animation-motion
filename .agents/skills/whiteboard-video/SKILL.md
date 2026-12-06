@@ -47,7 +47,7 @@ export function build({ tl, at, cue, el }) {
 - `board(el, prefix, { width })` → `{ svg, cam, ink, hand }`: paper, camera group `cam`, ink layer with a rough-marker filter, hand + marker.
 - `stroke(d, { color, width, dash })` marker path, hidden until drawn. `rr(x,y,w,h,r)`, `circ(cx,cy,r)` path helpers. Dots: `M x,y h0.1` with a thick width.
 - `fillShape(d, color, opacity)` color wash, `hand(x, y, text, { size, color, weight, anchor })` handwriting (Caveat).
-- `pen(tl, b)`: `draw(paths, t, d)`, `write(texts, t, d)`, `wash(els, t, d)`, `away(t)`. The hand follows the pen tip; positions are sampled from the paths at build time.
+- `pen(tl, b)`: `draw(paths, t, d)`, `write(texts, t, d)`, `ink(paths, t, d)` (secondary strokes without the hand), `wash(els, t, d)`, `away(t)`. Each call ends at t + d; the hand follows the pen tip, with positions sampled from the paths at build time and travel/ease timing handled inside.
 - Colors `INK`, `RED`, `BLUE`, `GREEN`; `loadHandFont` is passed as `mountFilm({ before })` in the template.
 
 ## Gotchas

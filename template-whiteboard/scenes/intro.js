@@ -20,9 +20,9 @@ export function build({ tl, at, cue, el }) {
   t = p.draw(bulb, t + 0.1, 0.9)
   p.wash([glow], t)
   p.away(t + 0.1)
-  // Keyed to line 2: the bulb lights up when its voice starts.
-  p.draw([rays], cue(2), 0.4)
-  p.away(cue(2) + 0.45)
+  // Keyed to line 2: the bulb lights up when its voice starts. Effects ink themselves in (`p.ink`);
+  // the hand is for what the viewer should watch being made.
+  p.ink([rays], cue(2), 0.4)
 
   gsap.set(b.cam, { svgOrigin: "960 540" })
   tl.fromTo(b.cam, { scale: 1.05 }, { scale: 1, duration: 10, ease: "none", immediateRender: false }, at(0))

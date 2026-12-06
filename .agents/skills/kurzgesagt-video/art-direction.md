@@ -33,7 +33,7 @@ Reference: `videos/hbm-flat/scenes/hook.js` (interior) and `scenes/ai-city.js` (
 
 - In-world text (signs, neon, price tags, posters) instead of floating UI where possible; DOM `.ui` only for large cards (chat card, labels).
 - Text big enough at half size: signs ≥ 40 px, card text ≥ 26 px. Keep the bottom ~140 px clear of important detail (subtitles).
-- Brand logos on white rounded signs (`logoSign`), real SVG marks only when the brand is the subject.
+- Brand logos on white rounded signs (`logoSign`), real SVG marks only when the brand is the subject. Size the brand name like a subtitle (~50 px: `logoSign(key, markWidth(key, 80) + 72, 134, { mark: 0.6 })`) and fit the sign to its content; check it in `pnpm sheet`'s `phone.jpg`.
 
 ## Frame check
 
@@ -42,3 +42,4 @@ Dark saturated base, no black/grey? Every light has glow + pool? At least 4 dept
 ## Feedback log
 
 - 2026-12-06: first `hbm-flat` pass judged "masih jauh dari Kurzgesagt" (too plain). Fix: richer environments (window view, shelves, poster, neon, lamp cone, dust), lit gradients + shade bands + rims on every object, foreground silhouettes, character rewrite (cheeks, brows, lids, two-highlight eyes). Face screen-glow reduced after it washed faces out.
+- 2026-12-06: phone sheet showed the rooftop logo signs unreadable (brand name ~26 px). Signs enlarged to subtitle size and fitted to content, antenna moved to the roof edge, Anthropic tower lowered to keep its sign clear of the frame top.

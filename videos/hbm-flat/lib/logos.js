@@ -49,12 +49,22 @@ export function logoMark(key, size, color) {
   )
 }
 
-/** White rounded sign with a brand mark, centred on (0, 0). */
-export function logoSign(key, w, hh) {
+/** Width of `logoMark(key, size)`. */
+export function markWidth(key, size) {
+  const b = BRANDS[key]
+  const d = paths.get(key)
+  if (d && b.iconOnly) return size * 3.2
+  const fs = size * (d ? 0.62 : 0.8)
+  const tw = b.name.length * fs * 0.55
+  return d ? size + size * 0.28 + tw : tw
+}
+
+/** White rounded sign with a brand mark, centred on (0, 0). `mark` is the mark height as a share of the sign. */
+export function logoSign(key, w, hh, { mark = 0.46 } = {}) {
   return g(
     {},
     h("rect", { x: -w / 2, y: -hh / 2 + 8, width: w, height: hh, rx: hh * 0.24, fill: "#0b0620", opacity: 0.25 }),
     h("rect", { x: -w / 2, y: -hh / 2, width: w, height: hh, rx: hh * 0.24, fill: "#ffffff" }),
-    logoMark(key, hh * 0.46),
+    logoMark(key, hh * mark),
   )
 }

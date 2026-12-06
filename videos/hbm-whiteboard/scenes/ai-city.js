@@ -71,7 +71,9 @@ export function build({ tl, at, el }) {
   const b = board(el, id, { width: 3840 })
   const p = pen(tl, b)
 
-  const ground = stroke(`M40,${GROUND} H3800`, { width: 5 })
+  // Only the part in view is drawn by hand; the rest is already there when the camera pans.
+  const ground = stroke(`M40,${GROUND} H1900`, { width: 5 })
+  const groundFar = stroke(`M1900,${GROUND} H3800`, { width: 5 })
   const people = PEOPLE.map(person)
   const bubbles = PEOPLE.map(bubble)
   const towers = TOWERS.map(tower)
@@ -80,6 +82,7 @@ export function build({ tl, at, el }) {
 
   b.ink.append(
     ground,
+    groundFar,
     ...people.flatMap((pp) => [...pp.washes, ...pp.lines]),
     ...bubbles.flatMap((bb) => [bb.line, bb.text, bb.trail]),
     ...towers.map((tw) => tw.group),
@@ -87,16 +90,18 @@ export function build({ tl, at, el }) {
   )
 
   // Line 3: "Sekarang semua orang pakai AI."
+  // The hand draws each head and body; limbs, phone and face ink in behind it.
   let t = p.draw([ground], at(0.1), 0.25)
   for (const pp of people) {
-    t = p.draw(pp.lines, t, 0.5)
+    t = p.draw(pp.lines.slice(0, 2), t, 0.5)
+    p.ink(pp.lines.slice(2), t - 0.12, 0.3)
     p.wash(pp.washes, t)
   }
-  for (const bb of bubbles) {
-    t = p.draw([bb.line], t, 0.16)
-    t = p.write([bb.text], t, 0.14)
-  }
-  t = p.draw(bubbles.map((bb) => bb.trail), t, 0.45)
+  // Bubbles pop in right to left, starting at the one nearest the hand, which writes "AI" in each.
+  const rtl = [...bubbles].reverse()
+  p.ink(rtl.map((bb) => bb.line), t - 0.05, 0.9)
+  t = p.write(rtl.map((bb) => bb.text), t + 0.1, 1.1)
+  p.ink(bubbles.map((bb) => bb.trail), t, 0.45)
   p.away(t)
 
   // Pan to the AI companies.
@@ -105,15 +110,18 @@ export function build({ tl, at, el }) {
 
   // Line 4: "Biar AI-nya pintar, perusahaannya bikin komputer super gede."
   t = at(5.35)
+  // The hand draws each shell and its fans; racks, fan blades and LEDs ink in.
   for (const tw of towers) {
-    t = p.draw([...tw.lines, tw.leds], t, 0.55)
+    const [shell, racks, fans, blades] = tw.lines
+    t = p.draw([shell, fans], t, 0.55)
+    p.ink([racks, blades, tw.leds], t - 0.15, 0.4)
     p.wash([tw.wash], t)
   }
   t = p.write(towers.map((tw) => tw.label), t, 0.6)
   towers.forEach((tw, i) => {
     tl.fromTo(tw.group, { scale: 1 }, { scale: 1.1, duration: 0.6, ease: "back.out(2)", immediateRender: false }, t + 0.1 + i * 0.08)
   })
-  t = p.draw([arrows], t + 0.1, 0.3)
-  t = p.write([big], t, 0.45)
+  p.ink([arrows], t + 0.1, 0.35)
+  t = p.write([big], t + 0.1, 0.55)
   p.away(t + 0.05)
 }
