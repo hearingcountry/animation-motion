@@ -1,0 +1,15 @@
+@import url("./_shared/base.css");
+
+/* 1. Intro */
+#s-intro .bg {
+  background: radial-gradient(ellipse at 50% 25%, #fff6e3 0%, #f6e2c0 55%, #e9c999 100%);
+}
+.title {
+  position: absolute;
+  left: 50%;
+  top: 90px;
+  translate: -50% 0;
+  font-size: 84px;
+  font-weight: 900;
+  white-space: nowrap;
+}

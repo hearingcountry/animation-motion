@@ -1,0 +1,21 @@
+@import url("./_shared/base.css");
+
+@font-face {
+  font-family: "Caveat";
+  font-weight: 600;
+  font-display: block;
+  src: url("./_shared/vendor/fonts/caveat-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Caveat";
+  font-weight: 700;
+  font-display: block;
+  src: url("./_shared/vendor/fonts/caveat-latin-700-normal.woff2") format("woff2");
+}
+
+#stage {
+  background: #f4f2ec;
+}
+.scene {
+  overflow: hidden;
+}

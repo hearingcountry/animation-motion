@@ -1,0 +1,16 @@
+node_modules/
+
+# Generated copies of shared/ (pnpm sync); edit shared/ instead.
+videos/*/_shared/
+
+# MP4 renders: upload to GitHub Releases when needed.
+videos/*/renders/
+renders/
+
+# HyperFrames local state.
+.hyperframes/
+
+.env
+.env.*
+.DS_Store
+Thumbs.db

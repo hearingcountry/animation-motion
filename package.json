@@ -1,0 +1,23 @@
+{
+  "name": "animation-motion",
+  "private": true,
+  "type": "module",
+  "description": "HyperFrames + three.js + GSAP explainer videos with ElevenLabs dubbing",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "postinstall": "node scripts/sync-shared.mjs",
+    "new": "node scripts/new.mjs",
+    "sync": "node scripts/sync-shared.mjs",
+    "preview": "node scripts/hf.mjs preview",
+    "lint": "node scripts/hf.mjs lint",
+    "check": "node scripts/hf.mjs check",
+    "render": "node scripts/hf.mjs render",
+    "cues": "node scripts/cues.mjs",
+    "voice": "node scripts/voice.mjs"
+  },
+  "devDependencies": {
+    "hyperframes": "^0.10.15"
+  }
+}

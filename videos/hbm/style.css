@@ -1,0 +1,479 @@
+@import url("./_shared/base.css");
+
+/* 1. Hook: RAM shop */
+#s-hook .bg {
+  background: radial-gradient(ellipse at 60% 25%, #3f6fb8 0%, #2a4f8f 48%, #142a52 100%);
+}
+#s-hook .shop-light {
+  background:
+    radial-gradient(ellipse 520px 300px at 63% 8%, rgba(255, 240, 200, 0.35), transparent 70%),
+    linear-gradient(180deg, transparent 72%, rgba(8, 18, 40, 0.35));
+}
+.shop-sign {
+  position: absolute;
+  left: 1180px;
+  top: 34px;
+}
+.shop-sign span {
+  display: inline-block;
+  padding: 14px 40px 16px;
+  border-radius: 18px;
+  background: #ffd23f;
+  color: #5a3a00;
+  font-size: 44px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  box-shadow:
+    0 8px 0 #c99a12,
+    0 22px 40px rgba(0, 0, 0, 0.35);
+  transform-origin: 50% 0;
+}
+
+.ai-chat-wrap {
+  position: absolute;
+  left: 120px;
+  top: 150px;
+  width: 640px;
+  perspective: 1600px;
+}
+.ai-chat {
+  transform-origin: 100% 100%;
+  padding: 30px 34px 36px;
+  border-radius: 34px;
+  background: #fff;
+  box-shadow:
+    0 30px 70px rgba(5, 15, 40, 0.45),
+    0 6px 0 #dfe6f2;
+}
+.ai-head {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-bottom: 22px;
+  margin-bottom: 26px;
+  border-bottom: 2px solid #eef1f6;
+}
+.ai-head b {
+  display: block;
+  font-size: 32px;
+  font-weight: 900;
+}
+.ai-head small {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 22px;
+  font-weight: 800;
+  color: #20a35a;
+}
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #20c46b;
+}
+.ai-icon {
+  display: grid;
+  place-items: center;
+  width: 70px;
+  height: 70px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #7a45ff, #1d9bf0);
+  color: #fff;
+}
+.ai-msg {
+  position: relative;
+  min-height: 92px;
+  padding: 24px 30px;
+  border-radius: 28px;
+  border-bottom-left-radius: 8px;
+  background: #f0f3f8;
+  font-size: 36px;
+  font-weight: 800;
+}
+.typing {
+  position: absolute;
+  left: 30px;
+  top: 50%;
+  translate: 0 -50%;
+  display: flex;
+  gap: 10px;
+}
+.typing i {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #8a94a6;
+}
+.ai-text {
+  display: block;
+  white-space: nowrap;
+  opacity: 0;
+}
+
+/* 2. AI city */
+#s-ai-city .bg {
+  background: linear-gradient(180deg, #2b1f6b 0%, #4b3aa8 45%, #8a6ae0 75%, #c99be8 100%);
+}
+#s-ai-city .city-glow {
+  background:
+    radial-gradient(ellipse 900px 380px at 50% 72%, rgba(120, 220, 255, 0.28), transparent 70%),
+    radial-gradient(circle 2px at 12% 14%, #fff 98%, transparent),
+    radial-gradient(circle 2px at 28% 8%, #fff 98%, transparent),
+    radial-gradient(circle 3px at 46% 18%, #fff 98%, transparent),
+    radial-gradient(circle 2px at 64% 6%, #fff 98%, transparent),
+    radial-gradient(circle 2px at 81% 16%, #fff 98%, transparent),
+    radial-gradient(circle 3px at 92% 7%, #fff 98%, transparent);
+}
+
+/* 3. Study desk */
+#s-study-desk .bg {
+  background: radial-gradient(ellipse at 40% 20%, #fff6e3 0%, #f6e2c0 55%, #e9c999 100%);
+}
+.pin-wrap {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+}
+.pin {
+  position: absolute;
+  left: 0;
+  top: 0;
+  translate: -50% -100%;
+  transform-origin: 50% 100%;
+  padding: 12px 28px 14px;
+  border-radius: 999px;
+  background: #1fa45a;
+  color: #fff;
+  font-size: 36px;
+  font-weight: 900;
+  white-space: nowrap;
+  box-shadow:
+    0 6px 0 #157a42,
+    0 16px 30px rgba(60, 40, 10, 0.25);
+}
+.pin-ai {
+  background: linear-gradient(135deg, #7a45ff, #1d9bf0);
+  box-shadow:
+    0 6px 0 #4b2bb0,
+    0 16px 30px rgba(60, 40, 10, 0.25);
+  font-size: 44px;
+}
+
+/* Shared: anchors positioned by JS at a projected 3D point. */
+.gauge-wrap,
+.cal-wrap,
+.ask-wrap,
+.promise-wrap,
+.stamp-wrap,
+.sold-wrap {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+}
+
+/* 4. Few makers */
+#s-few-makers .bg {
+  background: linear-gradient(180deg, #8fd3ff 0%, #c7ecff 55%, #eaf8ff 100%);
+}
+.count {
+  position: absolute;
+  left: 70px;
+  top: 60px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 18px 22px 18px 34px;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow:
+    0 8px 0 #c9d6e6,
+    0 20px 40px rgba(20, 50, 90, 0.2);
+  font-size: 34px;
+  font-weight: 800;
+}
+.count b {
+  display: grid;
+  place-items: center;
+  width: 92px;
+  height: 92px;
+  border-radius: 22px;
+  background: #1d9bf0;
+  color: #fff;
+  font-size: 64px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+.only {
+  position: absolute;
+  left: 640px;
+  top: 190px;
+  padding: 12px 28px;
+  border-radius: 999px;
+  background: #ffd23f;
+  color: #5a3a00;
+  font-size: 40px;
+  font-weight: 900;
+  box-shadow: 0 6px 0 #c99a12;
+}
+
+/* 5. Can't build fast */
+#s-cant-build .bg {
+  background: linear-gradient(180deg, #ffd9b8 0%, #ffe9d4 55%, #fff6ec 100%);
+}
+.gauge,
+.cal {
+  position: absolute;
+  left: 0;
+  top: 0;
+  translate: -50% -100%;
+  transform-origin: 50% 100%;
+}
+.gauge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 26px 22px;
+  border-radius: 30px;
+  background: #fff;
+  box-shadow: 0 20px 40px rgba(90, 50, 10, 0.22);
+}
+.dial {
+  position: relative;
+  width: 260px;
+  height: 160px;
+}
+.dial path {
+  fill: none;
+  stroke-width: 28;
+  stroke-linecap: butt;
+}
+.needle {
+  position: absolute;
+  left: 126px;
+  bottom: 20px;
+  width: 8px;
+  height: 96px;
+  border-radius: 4px;
+  background: #1f1f1f;
+  transform-origin: 50% 100%;
+}
+.hub {
+  position: absolute;
+  left: 116px;
+  bottom: 6px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #1f1f1f;
+}
+.max {
+  padding: 8px 22px;
+  border-radius: 999px;
+  background: #ff3b3b;
+  color: #fff;
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+.cal {
+  width: 300px;
+  border-radius: 26px;
+  background: #fff;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(90, 50, 10, 0.22);
+  text-align: center;
+}
+.cal-top {
+  position: relative;
+  padding: 18px 0 14px;
+  background: #ff3b3b;
+  color: #fff;
+  font-size: 26px;
+  font-weight: 900;
+}
+.year {
+  padding: 16px 0 24px;
+  font-size: 32px;
+  font-weight: 800;
+  color: #4b4b4b;
+  perspective: 400px;
+}
+.year b {
+  display: block;
+  font-size: 110px;
+  line-height: 1;
+  font-weight: 900;
+  color: #1f1f1f;
+  transform-origin: 50% 0;
+}
+
+/* 6. Queue */
+#s-queue .bg,
+#s-leftovers .bg {
+  background: linear-gradient(180deg, #b9e3ff 0%, #def2ff 60%, #f2fbff 100%);
+}
+.ask {
+  position: absolute;
+  left: 0;
+  top: 0;
+  translate: -50% -100%;
+  transform-origin: 50% 100%;
+  display: grid;
+  place-items: center;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: #fff;
+  color: #7a45ff;
+  font-size: 96px;
+  font-weight: 900;
+  box-shadow: 0 16px 30px rgba(20, 50, 90, 0.25);
+}
+.promise {
+  position: absolute;
+  left: 0;
+  top: 0;
+  translate: -50% -100%;
+  transform-origin: 50% 100%;
+  padding: 10px 22px 12px;
+  border-radius: 18px;
+  background: #1f1f1f;
+  color: #c9d6e6;
+  font-size: 22px;
+  font-weight: 800;
+  text-align: center;
+  white-space: nowrap;
+}
+.promise b {
+  display: block;
+  color: #fff;
+  font-size: 28px;
+  font-weight: 900;
+}
+.stamp {
+  position: absolute;
+  left: 0;
+  top: 0;
+  translate: -50% -50%;
+  padding: 10px 40px 14px;
+  border: 10px solid #e3161b;
+  border-radius: 24px;
+  color: #e3161b;
+  background: rgba(255, 255, 255, 0.85);
+  font-size: 110px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+/* 8. Empty shop */
+#s-shop-empty .bg {
+  background: radial-gradient(ellipse at 50% 25%, #3a5a8f 0%, #26406e 48%, #121f3d 100%);
+}
+#s-shop-empty .shop-light {
+  background: radial-gradient(ellipse 520px 300px at 63% 8%, rgba(255, 240, 200, 0.25), transparent 70%);
+}
+.sold {
+  position: absolute;
+  left: 0;
+  top: 0;
+  translate: -50% 0;
+  transform-origin: 50% 0;
+  padding: 16px 44px 18px;
+  border-radius: 20px;
+  background: #e3161b;
+  color: #fff;
+  font-size: 64px;
+  font-weight: 900;
+  white-space: nowrap;
+  box-shadow:
+    0 8px 0 #9e0e12,
+    0 22px 40px rgba(0, 0, 0, 0.35);
+}
+
+/* 9. Payoff */
+#s-payoff .bg {
+  background: linear-gradient(180deg, #a7e0ff 0%, #d9f2ff 55%, #f4fcff 100%);
+}
+.end {
+  position: absolute;
+  left: 50%;
+  top: 70px;
+  translate: -50% 0;
+  padding: 30px 60px 34px;
+  border-radius: 36px;
+  background: #fff;
+  text-align: center;
+  box-shadow:
+    0 10px 0 #c9d6e6,
+    0 30px 60px rgba(20, 50, 90, 0.22);
+}
+.end-main {
+  font-size: 64px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+.end-sub {
+  margin-top: 6px;
+  font-size: 44px;
+  font-weight: 800;
+  color: #1fa45a;
+}
+.spark {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  background: #ffd23f;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+
+/* 10. Happy end */
+#s-happy-end .bg {
+  background: radial-gradient(ellipse at 50% 20%, #fff4dc 0%, #ffe2bd 55%, #f6c58f 100%);
+}
+
+/* Up/down arrows pinned by JS to the projected price tag. */
+.up-wrap,
+.down-wrap {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+}
+.up {
+  position: absolute;
+  left: 0;
+  top: 0;
+  translate: -50% -100%;
+  transform-origin: 50% 100%;
+  display: grid;
+  place-items: center;
+  width: 92px;
+  height: 92px;
+  border-radius: 24px;
+  background: #ff3b3b;
+  box-shadow:
+    0 7px 0 #b81f1f,
+    0 16px 30px rgba(0, 0, 0, 0.35);
+}
+.up svg {
+  width: 58px;
+  height: 58px;
+  fill: #fff;
+}
+.up.down {
+  background: #20c46b;
+  box-shadow:
+    0 7px 0 #128a49,
+    0 16px 30px rgba(0, 0, 0, 0.25);
+}
+.up.down svg {
+  rotate: 180deg;
+}

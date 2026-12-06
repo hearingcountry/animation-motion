@@ -1,0 +1,21 @@
+@import url("./_shared/base.css");
+
+#stage {
+  background: #120b2e;
+}
+.scene {
+  overflow: hidden;
+}
+
+/* 1. Intro */
+.title {
+  position: absolute;
+  left: 50%;
+  top: 90px;
+  translate: -50% 0;
+  font-size: 84px;
+  font-weight: 900;
+  color: #fff;
+  white-space: nowrap;
+  text-shadow: 0 6px 24px rgba(10, 6, 40, 0.6);
+}

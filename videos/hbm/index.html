@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <meta name="robots" content="noindex" />
+    <title>Kenapa RAM makin mahal · HyperFrames</title>
+    <script src="./_shared/vendor/gsap.min.js"></script>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./_shared/vendor/three.module.min.js",
+          "three/addons/geometries/RoundedBoxGeometry.js": "./_shared/vendor/RoundedBoxGeometry.js"
+        }
+      }
+    </script>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div
+      id="stage"
+      data-composition-id="hbm"
+      data-start="0"
+      data-duration="90.506"
+      data-width="1920"
+      data-height="1080"
+    >
+      <section class="scene" id="s-hook">
+        <div class="bg"></div>
+        <div class="bg shop-light"></div>
+        <div class="ui">
+          <div class="shop-sign"><span>Toko RAM</span></div>
+          <div class="ai-chat-wrap">
+            <div class="ai-chat">
+              <div class="ai-head">
+                <span class="ai-icon">
+                  <svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor">
+                    <path d="M12 2.5c.5 4.2 2.8 6.6 7 7.2-4.2.6-6.5 3-7 7.3-.5-4.3-2.8-6.7-7-7.3 4.2-.6 6.5-3 7-7.2Z" />
+                    <path d="M19 15c.2 1.7 1 2.6 2.6 2.8-1.6.2-2.4 1.1-2.6 2.7-.2-1.6-1-2.5-2.6-2.7 1.6-.2 2.4-1.1 2.6-2.8Z" />
+                  </svg>
+                </span>
+                <div>
+                  <b>Asisten AI</b>
+                  <small><i class="dot"></i>Online</small>
+                </div>
+              </div>
+              <div class="ai-msg">
+                <span class="typing"><i></i><i></i><i></i></span>
+                <span class="ai-text">Halo! Ada yang bisa dibantu?</span>
+              </div>
+            </div>
+          </div>
+          <div class="up-wrap"><div class="up"><svg viewBox="0 0 24 24"><path d="M12 4 4 13h5v7h6v-7h5z" /></svg></div></div>
+          <div class="up-wrap"><div class="up"><svg viewBox="0 0 24 24"><path d="M12 4 4 13h5v7h6v-7h5z" /></svg></div></div>
+        </div>
+      </section>
+
+      <section class="scene" id="s-ai-city">
+        <div class="bg"></div>
+        <div class="bg city-glow"></div>
+        <div class="ui"></div>
+      </section>
+
+      <section class="scene" id="s-study-desk">
+        <div class="bg"></div>
+        <div class="ui">
+          <div class="pin-wrap"><div class="pin">Komputer kamu</div></div>
+          <div class="pin-wrap"><div class="pin pin-ai">Komputer AI</div></div>
+        </div>
+      </section>
+
+      <section class="scene" id="s-few-makers">
+        <div class="bg"></div>
+        <div class="ui">
+          <div class="count"><span>Pabrik RAM besar di dunia</span><b>0</b></div>
+          <div class="only">Cuma segini!</div>
+        </div>
+      </section>
+
+      <section class="scene" id="s-cant-build">
+        <div class="bg"></div>
+        <div class="ui">
+          <div class="gauge-wrap">
+            <div class="gauge">
+              <div class="dial">
+                <svg viewBox="0 0 260 160" width="260" height="160">
+                  <path d="M30 140 A100 100 0 0 1 80 53.4" stroke="#20c46b" />
+                  <path d="M80 53.4 A100 100 0 0 1 180 53.4" stroke="#ffc83d" />
+                  <path d="M180 53.4 A100 100 0 0 1 230 140" stroke="#ff3b3b" />
+                </svg>
+                <i class="needle"></i>
+                <i class="hub"></i>
+              </div>
+              <span class="max">MAKSIMAL</span>
+            </div>
+          </div>
+          <div class="cal-wrap">
+            <div class="cal">
+              <div class="cal-top"><i></i><i></i>Pabrik baru jadi...</div>
+              <div class="year">Tahun ke-<b>1</b></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" id="s-queue">
+        <div class="bg"></div>
+        <div class="ui">
+          <div class="ask-wrap"><div class="ask">?</div></div>
+          <div class="promise-wrap"><div class="promise">Janji beli<b>bertahun-tahun</b></div></div>
+          <div class="promise-wrap"><div class="promise">Janji beli<b>bertahun-tahun</b></div></div>
+          <div class="promise-wrap"><div class="promise">Janji beli<b>bertahun-tahun</b></div></div>
+          <div class="stamp-wrap"><div class="stamp">DULUAN!</div></div>
+        </div>
+      </section>
+
+      <section class="scene" id="s-leftovers">
+        <div class="bg"></div>
+        <div class="ui"></div>
+      </section>
+
+      <section class="scene" id="s-shop-empty">
+        <div class="bg"></div>
+        <div class="bg shop-light"></div>
+        <div class="ui">
+          <div class="shop-sign"><span>Toko RAM</span></div>
+          <div class="sold-wrap"><div class="sold">Stok habis</div></div>
+          <div class="up-wrap"><div class="up"><svg viewBox="0 0 24 24"><path d="M12 4 4 13h5v7h6v-7h5z" /></svg></div></div>
+          <div class="up-wrap"><div class="up"><svg viewBox="0 0 24 24"><path d="M12 4 4 13h5v7h6v-7h5z" /></svg></div></div>
+        </div>
+      </section>
+
+      <section class="scene" id="s-payoff">
+        <div class="bg"></div>
+        <div class="ui">
+          <i class="spark" style="left: 560px; top: 90px"></i>
+          <i class="spark" style="left: 1340px; top: 70px"></i>
+          <i class="spark" style="left: 1420px; top: 300px"></i>
+          <i class="spark" style="left: 500px; top: 320px"></i>
+          <i class="spark" style="left: 960px; top: 400px"></i>
+          <div class="end">
+            <p class="end-main">Tenang, nanti pabrik baru jadi.</p>
+            <p class="end-sub">Ini nggak selamanya.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" id="s-happy-end">
+        <div class="bg"></div>
+        <div class="ui">
+          <div class="down-wrap"><div class="up down"><svg viewBox="0 0 24 24"><path d="M12 4 4 13h5v7h6v-7h5z" /></svg></div></div>
+          <div class="down-wrap"><div class="up down"><svg viewBox="0 0 24 24"><path d="M12 4 4 13h5v7h6v-7h5z" /></svg></div></div>
+          <div class="down-wrap"><div class="up down"><svg viewBox="0 0 24 24"><path d="M12 4 4 13h5v7h6v-7h5z" /></svg></div></div>
+          <i class="spark" style="left: 380px; top: 110px"></i>
+          <i class="spark" style="left: 1500px; top: 90px"></i>
+          <i class="spark" style="left: 1560px; top: 300px"></i>
+          <i class="spark" style="left: 330px; top: 300px"></i>
+          <div class="end">
+            <p class="end-main">Main game lagi, lancar lagi!</p>
+            <p class="end-sub">Makasih sudah nonton!</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- voice:start (generated by pnpm voice hbm) -->
+      <audio id="vo-1" class="clip" src="./dubbing/voice/vo-01.mp3" data-start="0.500" data-duration="2.194" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-2" class="clip" src="./dubbing/voice/vo-02.mp3" data-start="3.600" data-duration="3.474" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-3" class="clip" src="./dubbing/voice/vo-03.mp3" data-start="7.774" data-duration="2.769" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-4" class="clip" src="./dubbing/voice/vo-04.mp3" data-start="11.774" data-duration="4.833" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-5" class="clip" src="./dubbing/voice/vo-05.mp3" data-start="17.307" data-duration="3.161" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-6" class="clip" src="./dubbing/voice/vo-06.mp3" data-start="21.168" data-duration="3.971" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-7" class="clip" src="./dubbing/voice/vo-07.mp3" data-start="25.668" data-duration="3.161" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-8" class="clip" src="./dubbing/voice/vo-08.mp3" data-start="29.529" data-duration="3.709" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-9" class="clip" src="./dubbing/voice/vo-09.mp3" data-start="33.938" data-duration="3.317" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-10" class="clip" src="./dubbing/voice/vo-10.mp3" data-start="38.238" data-duration="2.586" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-11" class="clip" src="./dubbing/voice/vo-11.mp3" data-start="42.238" data-duration="4.989" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-12" class="clip" src="./dubbing/voice/vo-12.mp3" data-start="47.927" data-duration="3.082" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-13" class="clip" src="./dubbing/voice/vo-13.mp3" data-start="51.709" data-duration="3.082" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-14" class="clip" src="./dubbing/voice/vo-14.mp3" data-start="55.491" data-duration="2.429" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-15" class="clip" src="./dubbing/voice/vo-15.mp3" data-start="58.620" data-duration="2.038" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-16" class="clip" src="./dubbing/voice/vo-16.mp3" data-start="61.620" data-duration="3.474" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-17" class="clip" src="./dubbing/voice/vo-17.mp3" data-start="65.794" data-duration="2.926" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-18" class="clip" src="./dubbing/voice/vo-18.mp3" data-start="69.420" data-duration="2.273" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-19" class="clip" src="./dubbing/voice/vo-19.mp3" data-start="72.820" data-duration="2.847" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-20" class="clip" src="./dubbing/voice/vo-20.mp3" data-start="76.367" data-duration="2.194" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-21" class="clip" src="./dubbing/voice/vo-21.mp3" data-start="80.867" data-duration="3.239" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-22" class="clip" src="./dubbing/voice/vo-22.mp3" data-start="84.806" data-duration="3.788" data-volume="1" data-track-index="10"></audio>
+      <!-- voice:end -->
+
+      <canvas id="gl" width="1920" height="1080"></canvas>
+      <div id="subs"></div>
+      <div id="wipes"></div>
+    </div>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
