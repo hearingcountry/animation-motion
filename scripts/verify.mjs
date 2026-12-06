@@ -10,6 +10,7 @@
 import { spawnSync } from "node:child_process"
 import { existsSync, readFileSync, readdirSync, rmSync, statSync } from "node:fs"
 import { join } from "node:path"
+import { pathToFileURL } from "node:url"
 import { hyperframes, repo } from "./lib/film-time.mjs"
 
 const problems = []
@@ -38,7 +39,27 @@ for (const f of tracked) {
 }
 console.log(`${tracked.length} file dicek`)
 
-const lint = (video) => {
+// storyboard.js is optional; when present every scene needs an id and panels whose lines exist.
+const checkStoryboard = async (video) => {
+  const dir = join(repo, "videos", video)
+  if (!existsSync(join(dir, "storyboard.js"))) return
+  try {
+    const { STORYBOARD } = await import(`${pathToFileURL(join(dir, "storyboard.js")).href}?t=${Date.now()}`)
+    const { CUES } = await import(`${pathToFileURL(join(dir, "cues.js")).href}?t=${Date.now()}`)
+    for (const s of STORYBOARD) {
+      if (!s.id || !s.panels?.length) problems.push(`storyboard ${video}: adegan tanpa id atau panel`)
+      for (const p of s.panels ?? []) {
+        if (p.line && !CUES[p.line - 1]) problems.push(`storyboard ${video} (${s.id}): baris ${p.line} tidak ada di cues.js`)
+        if (p.draw && typeof p.draw !== "function") problems.push(`storyboard ${video} (${s.id}): draw harus fungsi`)
+      }
+    }
+  } catch (e) {
+    problems.push(`storyboard ${video}: ${e.message}`)
+  }
+}
+
+const lint = async (video) => {
+  await checkStoryboard(video)
   const sync = node([join("scripts", "sync-shared.mjs"), video])
   if (sync.status !== 0) return problems.push(`sync ${video}: ${sync.stderr.trim()}`)
   const r = hyperframes(["lint", join("videos", video)], { encoding: "utf8" })
@@ -50,7 +71,7 @@ const lint = (video) => {
 
 step("Lint video")
 const videos = readdirSync(join(repo, "videos"), { withFileTypes: true }).filter((e) => e.isDirectory() && existsSync(join(repo, "videos", e.name, "index.html")))
-for (const v of videos) lint(v.name)
+for (const v of videos) await lint(v.name)
 
 step("Template")
 for (const style of ["3d", "flat", "whiteboard", "vox"]) {
@@ -60,7 +81,7 @@ for (const style of ["3d", "flat", "whiteboard", "vox"]) {
   try {
     const r = node([join("scripts", "new.mjs"), video, "Cek template", "--style", style])
     if (r.status !== 0) problems.push(`pnpm new --style ${style}: ${r.stderr.trim()}`)
-    else lint(video)
+    else await lint(video)
   } finally {
     rmSync(dir, { recursive: true, force: true })
   }

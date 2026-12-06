@@ -13,6 +13,7 @@ shared/                 source of truth for code every video uses
   lib/util.js           makeScene, mat, shadowed, canvasTexture, project, rng, cloud (3D)
   lib/svg.js            flat style: h/g builder, canvas() with camera group + gradients/glows, specks, stars (SVG)
   lib/board.js          whiteboard: paper board, marker strokes, handwriting, hand that follows the pen (SVG)
+  lib/storyboard.js     pencil sketch helpers + sheet layout for `pnpm storyboard` (not used in films)
   lib/vox.js            Vox collage: paper desk + grain, clippings, highlighter, scribbles, tags, charts, dot map (SVG)
   vendor/               three.js, GSAP, Nunito fonts
 template/               blank 3D video copied by `pnpm new`

@@ -5,10 +5,11 @@ Aturan untuk setiap video di repo ini. Sebagian lahir dari pengalaman video HBM,
 ## Urutan kerja: suara dulu, baru adegan
 
 1. **Spec + naskah final** (`spec.md`, `dubbing/naskah-elevenlabs.md`). Naskah dikunci di sini.
-2. **Rekam suara** di ElevenLabs, satu take per adegan.
-3. **`pnpm cues <video>`**: waktu tiap kalimat dibaca dari rekaman lalu ditulis ke `cues.js` (detik film asli, 1x).
-4. **Bangun adegan** di detik-detik itu; animasi penting ditempel ke kalimatnya dengan `cue(n)`.
-5. **Render** potongan, lalu render penuh.
+2. **Storyboard per adegan** (`storyboard.js`, `pnpm storyboard <video>`), disetujui dulu sebelum apa pun dibangun.
+3. **Rekam suara** di ElevenLabs, satu take per adegan.
+4. **`pnpm cues <video>`**: waktu tiap kalimat dibaca dari rekaman lalu ditulis ke `cues.js` (detik film asli, 1x).
+5. **Bangun adegan** sesuai storyboard di detik-detik itu; animasi penting ditempel ke kalimatnya dengan `cue(n)`.
+6. **Render** potongan, lalu render penuh.
 
 Kenapa: video HBM dibuat adegan dulu, lalu diregangkan 0,6x-1x supaya pas dengan suara. Hasilnya butuh tuning bolak-balik dan bagian yang diperlambat terasa lamban. Dengan suara dulu, adegan langsung dibangun di waktu yang benar.
 
@@ -38,6 +39,15 @@ Berlaku untuk semua jenis video (penjelas, promo, tutorial). Penonton, gaya, dan
 - Bagian "Status" berisi checklist, dan catatan pelajaran setelah video selesai.
 
 Naskah: teks tiap baris masuk ke `CUES` di `cues.js` (waktunya biarkan dulu) dan ke `dubbing/naskah-elevenlabs.md`, dikelompokkan per adegan. **Satu adegan = satu take = satu file suara.**
+
+### Storyboard
+
+Sebelum rekam dan sebelum membangun adegan, buat gambaran tiap adegan di `videos/<video>/storyboard.js` (template sudah berisi contoh), lalu `pnpm storyboard <video>`: satu lembar PNG per adegan berisi sketsa pensil 1-3 panel, baris naskah yang diucapkan, shot, gerak kamera, aksi, teks di layar, plus transisi dan mood adegan.
+
+- Satu panel per momen penting (biasanya satu per baris atau per perubahan gambar). Sketsa cukup kasar: kotak, figur, panah gerak, bingkai kamera (`s.camera`), pan (`s.pan`). Hindari pita subtitle di bawah panel.
+- Tulis aksi sebagai "siapa melakukan apa saat kata apa", termasuk apa yang digambar tangan dan apa yang muncul sendiri (whiteboard) atau warna latar dan objek utama (3D).
+- Tunjukkan lembarnya ke user dan revisi sampai setuju. Kalau naskah berubah karena storyboard, ubah sekarang, sebelum rekam.
+- Setelah `pnpm cues`, jalankan lagi: waktu di lembar mengikuti rekaman asli. Saat membangun, adegan harus sesuai panelnya; perubahan besar diperbarui di storyboard dulu.
 
 ## 3. Dubbing (ElevenLabs)
 

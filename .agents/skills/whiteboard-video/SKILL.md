@@ -60,4 +60,4 @@ export function build({ tl, at, cue, el }) {
 
 ## Check
 
-`pnpm lint <video>`, `pnpm sheet <video>` (sound-off + phone check), `pnpm render <video> --start=<s> --end=<s> -q draft`, `pnpm qa <video>`, then look at frames against the frame check in `art-direction.md`. Show the user frames plus the render path.
+Storyboard first (`storyboard.js` + `pnpm storyboard <video>`, approved before building; see `learn-3d-video` 1b). Then `pnpm lint <video>`, `pnpm sheet <video>` (sound-off + phone check), `pnpm render <video> --start=<s> --end=<s> -q draft`, `pnpm qa <video>`, then look at frames against the frame check in `art-direction.md`. Show the user frames plus the render path.

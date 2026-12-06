@@ -11,7 +11,7 @@ Flat vector / Kurzgesagt-style, whiteboard and Vox videos use the same pipeline 
 
 `<video>` is the folder name under `videos/` (kebab-case, short). All commands run from the repo root.
 
-**Order: script, voice, then scenes.** Do not build scenes before the takes exist unless the user explicitly wants scenes first (then see "Scenes first" at the end).
+**Order: script, storyboard, voice, then scenes.** Do not build scenes before the storyboard is approved and the takes exist unless the user explicitly wants scenes first (then see "Scenes first" at the end).
 
 ## 1. Spec and script
 
@@ -36,6 +36,14 @@ Once approved, put the line texts in `CUES` in `cues.js` (times are placeholders
 - Eleven v3/v4 audio tags in English (`[curious]`, `[whispers]`, `[sighs]`, `[excited]`, `[warmly]`, `[playfully]`), text stays in the video's language. One or two tags per line.
 - Put the character count in the naskah (1 credit per character).
 - Do not set up a TTS API or `.env` unless the user asks; they generate in the ElevenLabs web app.
+
+## 1b. Storyboard (approval gate)
+
+Before recording, write `videos/<video>/storyboard.js` (the template has an example) and run `pnpm storyboard <video>`: one PNG sheet per scene with up to 3 pencil panels, each with its voice line, shot, camera, action and on-screen text, plus the scene's transition, mood and colors.
+
+- `STORYBOARD = [{ id, title, colors, mood, transition, notes, panels: [{ line, shot, camera, action, text, draw: (s) => [...] }] }]`. `draw` gets the sketch helpers (`s.box`, `s.circle`, `s.person`, `s.mascot`, `s.label`, `s.key`, `s.arrow`, `s.move`, `s.camera`, `s.pan`, `s.bubble`, `s.building`, `s.chart`, `s.ground`, `s.path`) in 1920x1080 panel space; no imports in the file.
+- One panel per beat that changes the picture. Actions say who does what on which word; for whiteboard, what the hand draws vs what inks in; for 3D, hero object and background color per scene.
+- Show the sheets to the user (embed the PNGs) and iterate until approved. Script changes the storyboard reveals happen now, before recording. Re-run after `pnpm cues` to see real timings. Build to the panels; update the storyboard first if a scene changes a lot.
 
 Then hand over to the user to record.
 

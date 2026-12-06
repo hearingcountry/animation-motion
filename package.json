@@ -16,6 +16,7 @@
     "render": "node scripts/hf.mjs render",
     "cues": "node scripts/cues.mjs",
     "voice": "node scripts/voice.mjs",
+    "storyboard": "node scripts/storyboard.mjs",
     "sheet": "node scripts/sheet.mjs",
     "qa": "node scripts/qa.mjs",
     "verify": "node scripts/verify.mjs"
