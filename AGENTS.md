@@ -8,7 +8,7 @@ Animated videos (explainers, promos, tutorials) built with HyperFrames + three.j
 - How it fits together (layout, story vs film clock, dubbing pipeline): `docs/guide.md`.
 - Reference builds: `videos/hbm/` (pipeline), `videos/duolingo/` (3D look), `videos/hbm-flat/`, `videos/hbm-whiteboard/`, `videos/hbm-vox/`.
 
-This repo is the master: `shared/`, templates, scripts, skills, docs, and the reference builds above. No renders here: render test output elsewhere (`-o`) or delete it. Style experiments and production videos live in the repo that uses them (e.g. `pgk-web-2026` under `apps/web/public/learn-3d/`), not under `videos/` here. When an experiment is approved, promote its reusable parts here (helper to `shared/lib/`, a `template-<style>/`, a skill).
+This repo is the master: `shared/`, templates, scripts, skills, docs, and the reference builds above. No renders here: render test output elsewhere (`-o`) or delete it. Run `pnpm verify` before committing (CI runs it too); check videos with `pnpm sheet` (before render) and `pnpm qa` (after). Style experiments and production videos live in the repo that uses them (e.g. `pgk-web-2026` under `apps/web/public/learn-3d/`), not under `videos/` here. When an experiment is approved, promote its reusable parts here (helper to `shared/lib/`, a `template-<style>/`, a skill).
 
 ## Rules
 

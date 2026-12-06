@@ -59,11 +59,14 @@ Lays the takes end to end (0.5s lead, 1.2s between scenes, 1.5s tail) and rewrit
 - Build one scene at a time. Check with `pnpm preview <video>` or `pnpm render <video> --start=<s> --end=<s> -q draft` and look at frames.
 - Never use `Math.random`; use `rng(seed)`. Watch DOM labels covering 3D objects and the main subject staying in frame.
 - `pnpm lint <video>` must be clean.
+- Sound-off test: `pnpm sheet <video> [--to=<s>]` (one still per subtitle line, no render). Per line: the picture shows what the line says at that moment (not before), the subject is whole and in frame, nothing covers it or the subtitle. `phone.jpg`: the hero, faces and key labels must still read at 320 px wide. Fix every "no" before rendering.
 
 ## 4. Render
 
 - Slice test: `pnpm render <video> --start=0 --end=10 -q draft` writes `videos/<video>/renders/test/`.
 - Full: `pnpm render <video>` writes `videos/<video>/renders/<video>_<date>.mp4`. It takes minutes; run it in the background.
+- `pnpm qa <video>` on every render (newest by default): no FAIL (black or unplanned white frames, pops); look at each WARN (frozen spans, loudness, long silences). A pop is often an element appearing in one frame instead of easing in.
+- Fix requests (to yourself or a sub-agent), one per problem: WHERE (film seconds), PROBLEM (measured), CHANGE (only this), KEEP (what must not move). Then re-check only that slice.
 - Check frames at a few SRT timestamps against the voice. Delete superseded renders only after the user confirms. Renders are gitignored; publish finals via GitHub Releases.
 
 ## Scenes first (legacy, like HBM)

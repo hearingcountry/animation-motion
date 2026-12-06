@@ -60,4 +60,4 @@ export function build({ tl, at, cue, el }) {
 
 ## Check
 
-`pnpm lint <video>`, `pnpm render <video> --start=<s> --end=<s> -q draft`, frames via ffmpeg, compare with the frame check in `art-direction.md`. Show the user frames plus the render path.
+`pnpm lint <video>`, `pnpm sheet <video>` (sound-off + phone check), `pnpm render <video> --start=<s> --end=<s> -q draft`, `pnpm qa <video>`, then look at frames against the frame check in `art-direction.md`. Show the user frames plus the render path.

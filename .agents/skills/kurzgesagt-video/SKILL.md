@@ -55,4 +55,4 @@ Video-level helpers in `videos/<video>/lib/`: characters (see `videos/hbm-flat/l
 
 ## Check
 
-`pnpm lint <video>`, `pnpm render <video> --start=<s> --end=<s> -q draft`, extract frames with ffmpeg and look at them against the frame check in `art-direction.md`. Show the user frames plus the render path.
+`pnpm lint <video>`, `pnpm sheet <video>` (sound-off + phone check), `pnpm render <video> --start=<s> --end=<s> -q draft`, `pnpm qa <video>`, then look at frames against the frame check in `art-direction.md`. Show the user frames plus the render path.

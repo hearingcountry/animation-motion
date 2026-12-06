@@ -80,6 +80,8 @@ Detail dan angka ada di `.agents/skills/learn-3d-video/art-direction.md`; contoh
 
 - `pnpm lint <video>` harus bersih sebelum render.
 - Selalu tes potongan dulu: `pnpm render <video> --start=0 --end=10 -q draft`.
+- Sebelum render, `pnpm sheet <video>`: satu gambar per baris subtitle. Lihat tanpa suara: gambar harus menunjukkan apa yang diucapkan saat itu (tidak mendahului), objek utuh di frame, dan `phone.jpg` masih terbaca di lebar HP.
+- Setelah render, `pnpm qa <video>`: tidak boleh ada FAIL (frame hitam, kilatan putih, lompatan gambar); tiap WARN dilihat dulu.
 - Cek beberapa detik dari file `.srt`: gambar, subtitle, dan suara harus cocok.
 - Render penuh baru setelah potongan aman: `pnpm render <video>`.
 - Render tidak masuk git. Simpan versi final di GitHub Releases. Jangan hapus render lama sebelum yang baru dicek.
@@ -97,3 +99,4 @@ Jangan campur: satu video pakai `pnpm cues` atau `pnpm voice`, bukan dua-duanya.
 - Helper khusus satu video (maskot, properti) taruh di `videos/<video>/lib/`. Kalau dipakai video kedua, pindahkan ke `shared/`.
 - Biarkan baris `window.__timelines["<video>"] = tl` di `main.js`; lint HyperFrames mencarinya di sana.
 - Jangan pasang API TTS atau `.env` kecuali memang diminta.
+- `pnpm verify` harus bersih sebelum commit (CI menjalankan yang sama).

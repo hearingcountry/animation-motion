@@ -15,7 +15,10 @@
     "check": "node scripts/hf.mjs check",
     "render": "node scripts/hf.mjs render",
     "cues": "node scripts/cues.mjs",
-    "voice": "node scripts/voice.mjs"
+    "voice": "node scripts/voice.mjs",
+    "sheet": "node scripts/sheet.mjs",
+    "qa": "node scripts/qa.mjs",
+    "verify": "node scripts/verify.mjs"
   },
   "devDependencies": {
     "hyperframes": "^0.10.15"

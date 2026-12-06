@@ -10,6 +10,7 @@ import { spawnSync } from "node:child_process"
 import { existsSync } from "node:fs"
 import { dirname, join, relative } from "node:path"
 import { fileURLToPath } from "node:url"
+import { hyperframes } from "./lib/film-time.mjs"
 
 const repo = join(dirname(fileURLToPath(import.meta.url)), "..")
 const [command, video, ...rest] = process.argv.slice(2)
@@ -32,5 +33,5 @@ if (command === "render" && !rest.some((a) => a === "-o" || a.startsWith("--outp
   args.push("-o", relative(repo, join(dir, out)))
 }
 
-const r = spawnSync("hyperframes", args, { cwd: repo, stdio: "inherit", shell: process.platform === "win32" })
+const r = hyperframes(args, { stdio: "inherit" })
 process.exit(r.status ?? 1)

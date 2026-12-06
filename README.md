@@ -35,6 +35,9 @@ pnpm render hbm         # render MP4 ke videos/hbm/renders/
 | `pnpm voice <video>` | Adegan dulu (cara lama, HBM): regangkan video agar pas dengan rekaman |
 | `pnpm render <video>` | Render penuh |
 | `pnpm render <video> --start=0 --end=10 -q draft` | Render potongan untuk tes |
+| `pnpm sheet <video> [--to=detik]` | Beat sheet: satu gambar per baris subtitle + versi lebar HP, tanpa render |
+| `pnpm qa <video> [file.mp4]` | Cek render: frame hitam/putih/diam, lompatan gambar, loudness, sunyi panjang |
+| `pnpm verify` | Cek seluruh repo (juga dijalankan CI): sintaks, tanpa render, lint semua video dan template |
 
 ## Alur video baru
 
