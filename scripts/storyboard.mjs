@@ -15,13 +15,14 @@ import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { pathToFileURL } from "node:url"
-import { hyperframes, loadFilm, option, repo } from "./lib/film-time.mjs"
+import { hyperframes, loadFilm, option, repo, videoSize } from "./lib/film-time.mjs"
 
 const [video, ...rest] = process.argv.slice(2)
 if (!video) throw new Error("Pakai: pnpm storyboard <video> [--out=folder]")
 const { dir, cues } = await loadFilm(video)
 const file = join(dir, "storyboard.js")
-if (!existsSync(file)) throw new Error(`videos/${video}/storyboard.js belum ada (contoh ada di template)`)
+if (!existsSync(file)) throw new Error(`${file} belum ada (contoh ada di template)`)
+const size = videoSize(dir)
 
 const base = join(tmpdir(), "animation-motion", video)
 const site = join(base, "storyboard-site")
@@ -69,7 +70,7 @@ ${fonts.map(([family, weight, f]) => `      @font-face { font-family: "${family}
       style.textContent = STORYBOARD_CSS
       document.head.append(style)
       await Promise.all(${JSON.stringify(fonts.map(([family, weight]) => `${weight} 40px ${family}`))}.map((f) => document.fonts.load(f)))
-      const sheets = renderSheets(document.getElementById("stage"), STORYBOARD, ${JSON.stringify(lines)})
+      const sheets = renderSheets(document.getElementById("stage"), STORYBOARD, ${JSON.stringify(lines)}, ${JSON.stringify(size)})
       const tl = gsap.timeline({ paused: true })
       tl.to({ f: 0 }, { f: 1, duration: sheets.length, ease: "none" }, 0)
       sheets.forEach((s, i) => {

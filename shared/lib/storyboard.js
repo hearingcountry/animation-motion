@@ -1,10 +1,11 @@
 /**
  * Storyboard sheets: one 1920x1080 sheet per scene with up to 3 panels, each a
- * pencil thumbnail (drawn with `sketch` helpers in 1920x1080 panel space) plus
+ * pencil thumbnail (drawn with `sketch` helpers in the video's size: 1920x1080,
+ * or 1080x1920 for portrait; `s.W` / `s.H` give it) plus
  * its voice line, shot, camera and action notes. Built by `pnpm storyboard`.
  *
  * videos/<video>/storyboard.js exports STORYBOARD:
- *   [{ id, title, colors?: [bg, hero], transition?, mood?, sound?, notes?,
+ *   [{ id, title, lines?: [first, last], colors?: [bg, hero], transition?, mood?, sound?, notes?,
  *      panels: [{ line, shot, camera, action, text?, draw: (s) => [...] }] }]
  */
 import { g, h } from "./svg.js"
@@ -14,6 +15,9 @@ const SOFT = "#e8e6e1"
 const MARK = "#d9412b"
 
 let uid = 0
+// Panel space = the video's composition size; set by renderSheets.
+let PW = 1920
+let PH = 1080
 
 const line = (d, { color = PENCIL, width = 6, dash, fill = "none" } = {}) =>
   h("path", { d, fill, stroke: color, "stroke-width": width, "stroke-linecap": "round", "stroke-linejoin": "round", "stroke-dasharray": dash })
@@ -36,8 +40,14 @@ const face = (x, y, r, mood) => {
 const caption = (x, y, value, { size = 52, color = PENCIL, anchor = "middle", weight = 700 } = {}) =>
   h("text", { x, y, fill: color, "font-family": "Caveat, cursive", "font-size": size, "font-weight": weight, "text-anchor": anchor, "dominant-baseline": "middle", text: value })
 
-/** Pencil thumbnail helpers. Coordinates are in the 1920x1080 panel. */
+/** Pencil thumbnail helpers. Coordinates are in the video's size (`W` x `H`). */
 export const sketch = {
+  get W() {
+    return PW
+  },
+  get H() {
+    return PH
+  },
   /** Rounded box, optional label inside. */
   box: (x, y, w, hh, { label, fill = SOFT, r = 18, size } = {}) =>
     g({}, line(rrPath(x, y, w, hh, r), { fill }), label ? caption(x + w / 2, y + hh / 2, label, { size: size ?? Math.min(64, hh * 0.4) }) : null),
@@ -96,7 +106,7 @@ export const sketch = {
     g({}, line(rrPath(x, y, w, hh, 6), { color: MARK, width: 5, dash: "26 16" }), caption(x + 14, y - 30, label, { color: MARK, size: 40, anchor: "start" })),
   /** Camera pan: a big arrow along the top edge. dir: left | right. */
   pan: (dir = "right", { label = "PAN" } = {}) => {
-    const [a, b] = dir === "right" ? [1300, 1820] : [620, 100]
+    const [a, b] = dir === "right" ? [PW * 0.68, PW * 0.95] : [PW * 0.32, PW * 0.05]
     return sketch.arrow(a, 80, b, 80, { color: MARK, width: 10, label })
   },
   /** Speech / chat bubble with short text. */
@@ -117,20 +127,22 @@ export const sketch = {
     return g({}, line(rrPath(x, y, w, hh, 14), { fill: "#ffffff", width: 5 }), line(d, { color: MARK, width: 8 }), label ? caption(x + w / 2, y - 34, label, { size: 44 }) : null)
   },
   /** Horizon / floor line. */
-  ground: (y = 900) => line(`M40,${y} H1880`, { width: 5 }),
+  ground: (y = PH * 0.83) => line(`M40,${y} H${PW - 40}`, { width: 5 }),
   /** Raw pencil path. */
   path: (d, opts) => line(d, opts),
 }
 
 /** Renders one sheet per scene (3 panels per sheet) into `root`; returns the sheet elements. */
-export function renderSheets(root, board, lines) {
+export function renderSheets(root, board, lines, { width = 1920, height = 1080 } = {}) {
+  PW = width
+  PH = height
   const sheets = []
   board.forEach((scene, si) => {
     for (let p0 = 0; p0 < scene.panels.length; p0 += 3) {
       const panels = scene.panels.slice(p0, p0 + 3)
-      const nums = scene.panels.map((p) => p.line).filter(Boolean)
+      const nums = scene.lines ? range(...scene.lines) : scene.panels.map((p) => p.line).filter(Boolean)
       const span = lineSpan(lines, nums)
-      const sheet = div("sheet")
+      const sheet = div(PH > PW ? "sheet portrait" : "sheet")
       const head = div("head")
       head.append(
         div("scene-no", `ADEGAN ${si + 1}${scene.panels.length > 3 ? ` (${p0 / 3 + 1})` : ""}`),
@@ -165,18 +177,19 @@ export function renderSheets(root, board, lines) {
 
 function panelEl(panel, tag, lines) {
   const id = `sb-rough-${uid++}`
-  const art = panel.draw ? panel.draw(sketch) : []
-  const svg = h("svg", { viewBox: "0 0 1920 1080", class: "frame" },
+  const art = panel.draw ? [panel.draw(sketch)].flat(Infinity).filter(Boolean) : []
+  const [bandY, bandH] = PH > PW ? [PH - 380 - 170, 170] : [PH - 140, 140]
+  const svg = h("svg", { viewBox: `0 0 ${PW} ${PH}`, class: "frame" },
     h("defs", {},
       h("filter", { id, x: "-5%", y: "-5%", width: "110%", height: "110%" },
         h("feTurbulence", { type: "fractalNoise", baseFrequency: 0.03, numOctaves: 2, seed: uid, result: "n" }),
         h("feDisplacementMap", { in: "SourceGraphic", in2: "n", scale: 5, xChannelSelector: "R", yChannelSelector: "G" }),
       ),
     ),
-    h("rect", { width: 1920, height: 1080, fill: "#ffffff" }),
-    line("M640,0 V1080 M1280,0 V1080 M0,360 H1920 M0,720 H1920", { color: "#efede8", width: 3 }),
-    h("rect", { x: 0, y: 940, width: 1920, height: 140, fill: "#f3f1ec" }),
-    h("text", { x: 960, y: 1015, fill: "#c9c5bc", "font-size": 40, "font-family": "Nunito, sans-serif", "font-weight": 800, "text-anchor": "middle", text: "subtitle" }),
+    h("rect", { width: PW, height: PH, fill: "#ffffff" }),
+    line(`M${PW / 3},0 V${PH} M${(PW * 2) / 3},0 V${PH} M0,${PH / 3} H${PW} M0,${(PH * 2) / 3} H${PW}`, { color: "#efede8", width: 3 }),
+    h("rect", { x: 0, y: bandY, width: PW, height: bandH, fill: "#f3f1ec" }),
+    h("text", { x: PW / 2, y: bandY + bandH / 2 + 14, fill: "#c9c5bc", "font-size": 40, "font-family": "Nunito, sans-serif", "font-weight": 800, "text-anchor": "middle", text: "subtitle" }),
     g({ filter: `url(#${id})` }, art),
   )
   const box = div("panel")
@@ -194,6 +207,8 @@ function panelEl(panel, tag, lines) {
   box.append(div("tag", tag), svg, notes)
   return box
 }
+
+const range = (a, b = a) => Array.from({ length: b - a + 1 }, (_, i) => a + i)
 
 function lineSpan(lines, nums) {
   const picked = lines.filter((l) => nums.includes(l.n))
@@ -223,9 +238,9 @@ function div(cls, textValue) {
 export const STORYBOARD_CSS = `
 .sheet { position: absolute; inset: 0; background: #fbfaf7; padding: 40px 40px 0; visibility: hidden; font-family: Nunito, sans-serif; color: #2a2a2a; }
 .head { display: flex; align-items: baseline; gap: 28px; height: 110px; border-bottom: 3px solid #2a2a2a; }
-.scene-no { font-size: 30px; font-weight: 900; letter-spacing: 0.08em; color: #d9412b; }
-.scene-title { font-size: 54px; font-weight: 900; }
-.scene-meta { font-size: 28px; font-weight: 700; color: #777; margin-left: auto; }
+.scene-no { font-size: 30px; font-weight: 900; letter-spacing: 0.08em; color: #d9412b; white-space: nowrap; }
+.scene-title { font-size: 54px; font-weight: 900; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.scene-meta { font-size: 28px; font-weight: 700; color: #777; margin-left: auto; white-space: nowrap; }
 .chips { display: flex; gap: 10px; align-self: center; }
 .chip { width: 44px; height: 44px; border-radius: 10px; border: 3px solid #2a2a2a; }
 .row { display: flex; gap: 32px; margin-top: 36px; }
@@ -236,5 +251,8 @@ export const STORYBOARD_CSS = `
 .vo { font-weight: 800; font-style: italic; margin-bottom: 10px; color: #1f4fbf; }
 .note { margin-bottom: 6px; }
 .note b { font-weight: 900; }
+.sheet.portrait .panel { display: flex; gap: 18px; align-items: flex-start; }
+.sheet.portrait .frame { width: 306px; height: 544px; flex: none; }
+.sheet.portrait .notes { margin-top: 0; font-size: 20px; line-height: 1.27; }
 .foot { position: absolute; left: 40px; right: 40px; bottom: 36px; border-top: 3px dashed #bbb; padding-top: 18px; font-size: 26px; line-height: 1.35; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 40px; }
 `

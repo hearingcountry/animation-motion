@@ -9,8 +9,9 @@
  */
 import { execFileSync, spawnSync } from "node:child_process"
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
-import { dirname, join } from "node:path"
-import { fileURLToPath, pathToFileURL } from "node:url"
+import { join } from "node:path"
+import { pathToFileURL } from "node:url"
+import { videosRoot } from "./film-time.mjs"
 
 const NAME = /^vo-(\d{2})(?:-(\d{2}))?\.(mp3|wav|m4a)$/i
 
@@ -18,8 +19,8 @@ export const round = (x) => Math.round(x * 1000) / 1000
 
 export async function loadVideo(video, usage) {
   if (!video) throw new Error(usage)
-  const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "videos", video)
-  if (!existsSync(join(root, "cues.js"))) throw new Error(`videos/${video}/cues.js tidak ditemukan`)
+  const root = join(videosRoot, video)
+  if (!existsSync(join(root, "cues.js"))) throw new Error(`${root}\\cues.js tidak ditemukan`)
   const { CUES, TOTAL } = await import(pathToFileURL(join(root, "cues.js")).href)
   return { video, root, CUES, TOTAL }
 }

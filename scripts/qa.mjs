@@ -12,7 +12,7 @@
  */
 import { spawnSync } from "node:child_process"
 import { basename } from "node:path"
-import { latestRender, loadFilm, option } from "./lib/film-time.mjs"
+import { latestRender, loadFilm, option, videoSize } from "./lib/film-time.mjs"
 
 const W = 160
 const H = 90
@@ -20,6 +20,7 @@ const args = process.argv.slice(2)
 const [video, fileArg] = args.filter((a) => !a.startsWith("--"))
 if (!video) throw new Error("Pakai: pnpm qa <video> [file.mp4] [--start=detik]")
 const { dir, film, cuts } = await loadFilm(video)
+const want = videoSize(dir)
 const file = fileArg ?? latestRender(dir)
 if (!file) throw new Error(`Belum ada render di videos/${video}/renders; kirim path mp4-nya`)
 const named = basename(file).match(/_([\d.]+)-([\d.]+|end)s\.mp4$/)
@@ -48,7 +49,7 @@ const fps = num / den
 const duration = Number(probe.format.duration)
 console.log(`File     ${file}`)
 console.log(`Specs    ${v.width}x${v.height} ${fps.toFixed(2)} fps ${duration.toFixed(3)} s, audio ${audio ? `${audio.codec_name} ${audio.sample_rate} Hz ${audio.channels}ch` : "tidak ada"}`)
-if (v.width !== 1920 || v.height !== 1080) warns.push(`ukuran ${v.width}x${v.height}, bukan 1920x1080`)
+if (v.width !== want.width || v.height !== want.height) warns.push(`ukuran ${v.width}x${v.height}, bukan ${want.width}x${want.height}`)
 if (!audio) fails.push("tidak ada audio")
 if (!named && !option(args, "start") && Math.abs(duration - film) > 0.2) warns.push(`durasi ${duration.toFixed(2)}s, film ${film.toFixed(2)}s`)
 

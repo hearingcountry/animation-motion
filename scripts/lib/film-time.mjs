@@ -4,15 +4,26 @@
  */
 import { spawnSync } from "node:child_process"
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs"
-import { dirname, join } from "node:path"
+import { dirname, join, resolve } from "node:path"
 import { fileURLToPath, pathToFileURL } from "node:url"
 
 export const repo = join(dirname(fileURLToPath(import.meta.url)), "..", "..")
 
+// Videos live in videos/ here; a consumer repo points AM_VIDEOS at its own folder
+// (e.g. ../my-app/public/videos) to run these scripts on its videos.
+export const videosRoot = process.env.AM_VIDEOS ? resolve(process.env.AM_VIDEOS) : join(repo, "videos")
+
 export function videoDir(video) {
-  const dir = join(repo, "videos", video)
-  if (!existsSync(join(dir, "index.html"))) throw new Error(`videos/${video}/index.html tidak ditemukan`)
+  const dir = join(videosRoot, video)
+  if (!existsSync(join(dir, "index.html"))) throw new Error(`${dir}\\index.html tidak ditemukan`)
   return dir
+}
+
+/** Composition size from index.html (data-width / data-height on #stage). */
+export function videoSize(dir) {
+  const html = readFileSync(join(dir, "index.html"), "utf8")
+  const num = (name, fallback) => Number(html.match(new RegExp(`data-${name}="(\\d+)"`))?.[1] ?? fallback)
+  return { width: num("width", 1920), height: num("height", 1080) }
 }
 
 export async function loadFilm(video) {

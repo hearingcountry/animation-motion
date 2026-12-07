@@ -25,18 +25,19 @@
   padding: 0;
 }
 
+/* Stage size: 16:9 by default; a portrait video sets --w/--h (and subtitle vars) on :root. */
 html,
 body {
-  width: 1920px;
-  height: 1080px;
+  width: var(--w, 1920px);
+  height: var(--h, 1080px);
   overflow: hidden;
   background: #000;
 }
 
 #stage {
   position: relative;
-  width: 1920px;
-  height: 1080px;
+  width: var(--w, 1920px);
+  height: var(--h, 1080px);
   overflow: hidden;
   font-family: "Nunito", sans-serif;
   color: #1f1f1f;
@@ -57,8 +58,8 @@ body {
 #gl {
   position: absolute;
   inset: 0;
-  width: 1920px;
-  height: 1080px;
+  width: var(--w, 1920px);
+  height: var(--h, 1080px);
   z-index: 1;
   pointer-events: none;
 }
@@ -90,10 +91,14 @@ body {
 .sub {
   position: absolute;
   left: 50%;
-  bottom: 64px;
+  bottom: var(--sub-bottom, 64px);
   translate: -50% 0;
-  white-space: nowrap;
-  font-size: 50px;
+  width: max-content;
+  max-width: calc(var(--w, 1920px) - 160px);
+  text-align: center;
+  text-wrap: balance;
+  font-size: var(--sub-size, 50px);
+  line-height: 1.15;
   font-weight: 800;
   letter-spacing: -0.01em;
   color: #fff;
@@ -111,10 +116,10 @@ body {
 
 .wipe {
   position: absolute;
-  left: -420px;
+  left: calc(var(--h, 1080px) * -0.2 - 200px);
   top: -200px;
-  width: 2760px;
-  height: 1480px;
+  width: calc(var(--w, 1920px) + var(--h, 1080px) * 0.4 + 400px);
+  height: calc(var(--h, 1080px) + 400px);
   transform: skewX(-14deg);
 }
 .wipe > div {
