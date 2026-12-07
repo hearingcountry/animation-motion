@@ -14,6 +14,7 @@
     "lint": "node scripts/hf.mjs lint",
     "check": "node scripts/hf.mjs check",
     "render": "node scripts/hf.mjs render",
+    "snapshot": "node scripts/hf.mjs snapshot",
     "cues": "node scripts/cues.mjs",
     "voice": "node scripts/voice.mjs",
     "storyboard": "node scripts/storyboard.mjs",

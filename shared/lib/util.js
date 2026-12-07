@@ -1,7 +1,28 @@
 import * as THREE from "three"
 
-export const W = 1920
-export const H = 1080
+// Composition size from #stage data-width/height (1080x1920 for portrait videos).
+const stageEl = globalThis.document?.getElementById("stage")
+export const W = Number(stageEl?.dataset.width) || 1920
+export const H = Number(stageEl?.dataset.height) || 1080
+
+/**
+ * Fast capture/preview: skip WebGL shadow maps (~40% faster under SwiftShader).
+ * On: `?fast=1` in the URL, or HyperFrames `--variables '{"fast":true}'` / `pnpm render … --fast`.
+ * Final renders keep shadows (default off).
+ */
+export function fastCapture() {
+  if (typeof location !== "undefined") {
+    const q = new URLSearchParams(location.search).get("fast")
+    if (q === "" || q === "1" || q === "true") return true
+  }
+  try {
+    const v = globalThis.__hyperframes?.getVariables?.()?.fast
+    if (v === true || v === 1 || v === "1" || v === "true") return true
+  } catch {
+    /* runtime may not inject __hyperframes outside HyperFrames */
+  }
+  return false
+}
 
 /** Deterministic PRNG (mulberry32); never use Math.random in a composition. */
 export function rng(seed) {
@@ -48,12 +69,13 @@ export function makeScene({ fov = 35, pos = [0, 2, 10], target = [0, 1, 0], grou
   const sun = new THREE.DirectionalLight(0xffffff, 2.4)
   sun.position.set(...light)
   sun.castShadow = true
-  sun.shadow.mapSize.set(2048, 2048)
+  // 1024 + BasicShadowMap is much cheaper under SwiftShader than 2048 soft shadows;
+  // clay look still holds at portrait 1080 width.
+  sun.shadow.mapSize.set(1024, 1024)
   sun.shadow.camera.left = -12
   sun.shadow.camera.right = 12
   sun.shadow.camera.top = 12
   sun.shadow.camera.bottom = -12
-  sun.shadow.radius = 6
   sun.shadow.bias = -0.0004
   scene.add(sun)
   const rim = new THREE.DirectionalLight(0xfff6d8, 0.9)

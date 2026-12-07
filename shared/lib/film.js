@@ -59,10 +59,12 @@ export async function mountFilm({ scenes, wipes = [], cues = [], total, film = t
     return out
   }
 
+  // tl.seek already paints via the render wrapper above. Only force a
+  // second pass when the film time did not move (same-frame refresh).
   window.addEventListener("hf-seek", (e) => {
     const t = e?.detail?.time
     if (typeof t === "number" && Math.abs(tl.time() - t) > 1e-6) tl.seek(t)
-    stage.renderAt(story.time(), true)
+    else stage.renderAt(story.time(), true)
   })
 
   stage.renderAt(0, true)
@@ -90,7 +92,7 @@ function fitToWindow() {
   if (window.parent !== window) return
   const root = document.getElementById("stage")
   const fit = () => {
-    const k = Math.min(innerWidth / 1920, innerHeight / 1080)
+    const k = Math.min(innerWidth / (Number(root.dataset.width) || 1920), innerHeight / (Number(root.dataset.height) || 1080))
     root.style.transformOrigin = "0 0"
     root.style.transform = k < 1 ? `scale(${k})` : ""
   }
