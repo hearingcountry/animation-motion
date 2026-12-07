@@ -6,9 +6,8 @@ Animated videos (explainers, promos, tutorials) built with HyperFrames + three.j
 - New video, scene or dubbing work: follow `.agents/skills/learn-3d-video/SKILL.md` (3D clay, Duolingo-style, the default).
 - Flat vector / Kurzgesagt-style video: also follow `.agents/skills/kurzgesagt-video/SKILL.md`. Whiteboard: `.agents/skills/whiteboard-video/SKILL.md`. Vox collage: `.agents/skills/vox-video/SKILL.md`. These are living skills: update their `art-direction.md` when the user gives visual feedback.
 - How it fits together (layout, story vs film clock, dubbing pipeline): `docs/guide.md`.
-- Reference builds: `videos/hbm/` (pipeline), `videos/duolingo/` (3D look), `videos/hbm-flat/`, `videos/hbm-whiteboard/`, `videos/hbm-vox/`.
 
-This repo is the master: `shared/`, templates, scripts, skills, docs, and the reference builds above. No renders here: render test output elsewhere (`-o`) or delete it. Run `pnpm verify` before committing (CI runs it too); get a storyboard approved (`pnpm storyboard`) before building scenes; check videos with `pnpm sheet` (before render) and `pnpm qa` (after). Style experiments and production videos live in the repo that uses them (e.g. `pgk-web-2026` under `apps/web/public/learn-3d/`), not under `videos/` here. When an experiment is approved, promote its reusable parts here (helper to `shared/lib/`, a `template-<style>/`, a skill).
+This repo is the master & boilerplate (`shared/`, templates, scripts, skills, docs; `videos/` stays empty in git). No renders here: render test output elsewhere (`-o`) or delete it. Run `pnpm verify` before committing (CI runs it too); get a storyboard approved (`pnpm storyboard`) before building scenes; check videos with `pnpm sheet` (before render) and `pnpm qa` (after). Production videos live in a cloned repo or in a consumer repo pointed to by `AM_VIDEOS`, keeping the master clean. When an experiment is approved, promote its reusable parts here (helper to `shared/lib/`, a `template-<style>/`, a skill).
 
 ## Rules
 
@@ -18,3 +17,4 @@ All rules live in `docs/panduan.md`; do not duplicate them here. The ones most o
 - Edit `shared/`, never `videos/*/_shared/`. Never edit `timing.js` by hand.
 - One dubbing take per scene, not per line.
 - Ask before deleting a render.
+- Draft capture: `--fast -f 24` (or preview `?fast=1`); final render without `--fast`. Details in `docs/panduan.md` §5.

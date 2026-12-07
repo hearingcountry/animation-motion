@@ -9,9 +9,9 @@ Same repo, pipeline and rules as the 3D videos; only the drawing layer differs. 
 
 - `docs/panduan.md` (rules, Indonesian, authoritative) and the `learn-3d-video` skill for spec, script, dubbing (`pnpm cues` / `pnpm voice`), render. Everything there applies here except its art direction.
 - `art-direction.md` in this folder: the look. Follow it on every scene.
-- Starting point: `template-flat/scenes/intro.js`. Reference: `videos/hbm-flat/` (HBM hook + AI city, helpers `lib/chars.js`, `lib/logos.js`).
+- Starting point: `template-flat/scenes/intro.js`.
 
-**Status: living skill.** The style is still being tuned with the user (first verdict on `hbm-flat`: "masih jauh dari Kurzgesagt", improved since). When the user gives visual feedback, update `art-direction.md` (and the example scenes) so the next video starts from the better version. Record what changed in "Feedback log" at the bottom of `art-direction.md`.
+**Status: living skill.** The style is still being tuned with the user (first verdict: "masih jauh dari Kurzgesagt", improved since). When the user gives visual feedback, update `art-direction.md` (and `template-flat/`) so the next video starts from the better version. Record what changed in "Feedback log" at the bottom of `art-direction.md`.
 
 ## Scaffold
 
@@ -43,7 +43,7 @@ No return value needed (no `update`): everything is GSAP tweens on the story tim
 - `shade(hex, amt)` lighter (+) / darker (−). `block(...)` two-tone box, `shadow(...)` floor ellipse, `text(...)` Nunito.
 - `stars(seed, n, area)`, `specks(seed, n, area)` + `drift(tl, specks, t0, duration, rise)` for floating dust.
 
-Video-level helpers in `videos/<video>/lib/`: characters (see `videos/hbm-flat/lib/chars.js`: `ramChar(c)` mascot with `mouths`/`pupils`/`lids`/`brows`/`arms`, `mouth(tl, char, name, t)`, `person(c, {shirt, hair, style, device})`), logos (`loadLogos` via `mountFilm({ before: loadLogos })`, `logoSign`). Copy and adapt; promote to `shared/lib/` once a second video needs the same helper.
+Video-level helpers in `videos/<video>/lib/`: characters (mascot with `mouths`/`pupils`/`lids`/`brows`/`arms`, `mouth(tl, char, name, t)`, `person(c, {shirt, hair, style, device})`), logos (`loadLogos` via `mountFilm({ before: loadLogos })`, `logoSign`). Promote to `shared/lib/` once a second video needs the same helper.
 
 ## GSAP on SVG gotchas
 

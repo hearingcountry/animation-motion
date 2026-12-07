@@ -1,6 +1,6 @@
 # Art direction: whiteboard
 
-Classic explainer whiteboard: a hand with a marker draws simple line art and writes keywords on off-white paper while the voice talks. Approved by the user on the HBM test (2026-12-06: "cocok").
+Classic explainer whiteboard: a hand with a marker draws simple line art and writes keywords on off-white paper while the voice talks. Approved by the user on the initial calibration test (2026-12-06: "cocok").
 
 ## Paper and ink
 
@@ -35,5 +35,5 @@ Is it obvious what is being drawn and why, at this word? Max 1-2 accent colors? 
 
 ## Feedback log
 
-- 2026-12-06: first test (HBM hook + AI city) approved. Fixed: round-cap dots visible before strokes were drawn (strokes hidden until their turn); labels under buildings moved inside them to clear the subtitles.
+- 2026-12-06: initial calibration test approved. Fixed: round-cap dots visible before strokes were drawn (strokes hidden until their turn); labels under buildings moved inside them to clear the subtitles.
 - 2026-12-06: `pnpm qa` found pops: the hand teleported in (fixed 0.07 s hops from off-screen), raced along a 3760 px ground line, and the RAM outline/prices were drawn in 3-4 frames. Fix: distance-based eased reaches and entrances, eased strokes, multi-subpath strokes split, hand poised at the film start, and secondary details moved to `p.ink`. Only the visible part of a long line is hand-drawn before a pan.

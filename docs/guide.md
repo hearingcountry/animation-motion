@@ -20,7 +20,7 @@ template/               blank 3D video copied by `pnpm new`
 template-flat/          blank flat (SVG) video copied by `pnpm new ... --style flat`
 template-whiteboard/    blank whiteboard video copied by `pnpm new ... --style whiteboard`
 template-vox/           blank Vox collage video copied by `pnpm new ... --style vox`
-videos/<video>/
+videos/<video>/          created by `pnpm new <video>` (starts empty with .gitkeep; or set AM_VIDEOS for another repo)
   index.html            #stage, one <section id="s-<scene>"> per scene, voice markers
   main.js               SCENES, WIPES, mountFilm(), window.__timelines registration
   style.css             @import base.css + per-scene styles
@@ -43,10 +43,10 @@ Do not drive the story from a wrapper around the film timeline's `render`: the r
 
 ## Dubbing
 
-Both modes read takes from `dubbing/voice/` (one take per scene, named by line range: `vo-01-02.mp3`, `vo-12-15.mp3`) and find each line inside a take from its pauses (ffmpeg `silencedetect`, `scripts/lib/dubbing.mjs`). Separate per-line takes (HBM had 22) drift in tone and energy between generations.
+Both modes read takes from `dubbing/voice/` (one take per scene, named by line range: `vo-01-02.mp3`, `vo-12-15.mp3`) and find each line inside a take from its pauses (ffmpeg `silencedetect`, `scripts/lib/dubbing.mjs`). Separate per-line takes drift in tone and energy between generations.
 
 - **Voice first, default** (`pnpm cues <video>`): takes play end to end with a gap between scenes. Writes `cues.js` (`TOTAL`, `CUES`, `SCENE_TIMES`) in film seconds and a 1x `timing.js`, so story = film. Scenes take their span from `SCENE_TIMES` and key beats with `cue(n)`, so re-recording a take and re-running moves the animation with it.
-- **Scenes first, legacy** (`pnpm voice <video>`, used by HBM): scenes and cues already exist on the story clock; each line is stretched 0.6x-1x to fit its voice plus a 0.7s breath via `KNOTS`. Unrecorded lines play at 0.68x.
+- **Scenes first, legacy** (`pnpm voice <video>`): scenes and cues already exist on the story clock; each line is stretched 0.6x-1x to fit its voice plus a 0.7s breath via `KNOTS`. Unrecorded lines play at 0.68x.
 
 Both rewrite the SRT, the `<audio>` clips between the voice markers and `data-duration`.
 

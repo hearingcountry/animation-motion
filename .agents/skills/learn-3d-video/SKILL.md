@@ -5,7 +5,7 @@ description: Build a new video in this repo (HyperFrames + three.js + GSAP, Elev
 
 # Explainer video
 
-Rules (Indonesian, authoritative): `docs/panduan.md`. How the pieces fit: `docs/guide.md`. Existing videos under `videos/` are examples of the code patterns, not of the content: each video decides its own audience, tone, length and look in its spec.
+Rules (Indonesian, authoritative): `docs/panduan.md`. How the pieces fit: `docs/guide.md`. Templates under `template*/` are the starting points: each video decides its own audience, tone, length and look in its spec.
 
 Flat vector / Kurzgesagt-style, whiteboard and Vox videos use the same pipeline below but scaffold with `--style flat` / `--style whiteboard` / `--style vox` and follow `.agents/skills/kurzgesagt-video/` / `whiteboard-video/` / `vox-video/` for drawing and look.
 
@@ -63,7 +63,7 @@ Lays the takes end to end (0.5s lead, 1.2s between scenes, 1.5s tail) and rewrit
 - `index.html`: one `<section class="scene" id="s-<scene id>">` per scene with `.bg` (behind the 3D canvas) and `.ui` (on top). Keep the `<!-- voice:start -->` / `<!-- voice:end -->` markers.
 - Scene module: `export const id` and `export function build({ tl, at, cue, el })` returning `{ scene, camera, update(t) }`. Use `cue(n)` (film time where line n starts) for beats tied to a line, `at(s)` for free motion inside the scene. Re-recording a take + `pnpm cues` then moves the animation with the voice.
 - Shared helpers: `../_shared/lib/util.js` (`makeScene`, `mat`, `shadowed`, `canvasTexture`, `project`, `rng`, `cloud`). Video-specific helpers (mascot, props) go in `videos/<video>/lib/`. Edit `shared/`, never `_shared/`.
-- Build to `art-direction.md`: one big hero per shot, one-color CSS gradient backgrounds, puffy shapes, mascots on the `videos/duolingo/lib/owl.js` pattern (big eyes, `state` + `apply(t)`, blinks, squash), large tilted DOM cards. Visual reference is `videos/duolingo/`, not `videos/hbm/`. Run its frame check on each scene.
+- Build to `art-direction.md`: one big hero per shot, one-color CSS gradient backgrounds, puffy shapes, mascots with big eyes, `state` + `apply(t)`, blinks and squash, large tilted DOM cards. Run its frame check on each scene.
 - Build one scene at a time. Check with `pnpm preview <video>` or `pnpm render <video> --start=<s> --end=<s> -q draft` and look at frames.
 - Never use `Math.random`; use `rng(seed)`. Watch DOM labels covering 3D objects and the main subject staying in frame.
 - `pnpm lint <video>` must be clean.
@@ -71,12 +71,16 @@ Lays the takes end to end (0.5s lead, 1.2s between scenes, 1.5s tail) and rewrit
 
 ## 4. Render
 
-- Slice test: `pnpm render <video> --start=0 --end=10 -q draft` writes `videos/<video>/renders/test/`.
-- Full: `pnpm render <video>` writes `videos/<video>/renders/<video>_<date>.mp4`. It takes minutes; run it in the background.
+Capture (Chrome seek + WebGL + screenshot) dominates time; encode is tiny. Do not chase CUDA/`--browser-gpu` for speed on hybrid laptops.
+
+- Iterate: `pnpm render <video> --start=<s> --end=<s> -q draft --fast -f 24` (skips WebGL shadows; ~40%+ faster). Browser preview: `?fast=1`. Layout without video: `pnpm sheet` / `pnpm snapshot`.
+- Slice check with shadows: `pnpm render <video> --start=0 --end=10 -q draft` writes `videos/<video>/renders/test/`.
+- Full final: `pnpm render <video>` **without** `--fast` (30 fps, shadows on). Writes `videos/<video>/renders/<video>_<date>.mp4`. It takes minutes; run it in the background.
+- Re-render often: `HF_SEGMENTED_CAPTURE=true` + `--resume` reuses finished segments.
 - `pnpm qa <video>` on every render (newest by default): no FAIL (black or unplanned white frames, pops); look at each WARN (frozen spans, loudness, long silences). A pop is often an element appearing in one frame instead of easing in.
 - Fix requests (to yourself or a sub-agent), one per problem: WHERE (film seconds), PROBLEM (measured), CHANGE (only this), KEEP (what must not move). Then re-check only that slice.
 - Check frames at a few SRT timestamps against the voice. Delete superseded renders only after the user confirms. Renders are gitignored; publish finals via GitHub Releases.
 
-## Scenes first (legacy, like HBM)
+## Scenes first (legacy)
 
 Scenes authored on a story clock in `SCENES`/`CUES`, then `pnpm voice <video>` stretches each line 0.6x-1x to its take (0.7s breath; unrecorded lines at 0.68x) via `KNOTS` in `timing.js`. ">1.25x" warnings mean a scene is too short for its voice: lengthen its story span. Never mix `pnpm cues` and `pnpm voice` on one video.

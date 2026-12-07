@@ -1,6 +1,6 @@
 # Panduan membuat video
 
-Aturan untuk setiap video di repo ini. Sebagian lahir dari pengalaman video HBM, tapi berlaku umum. Cara kerja teknisnya ada di `docs/guide.md`.
+Aturan untuk setiap video yang dibuat dari boilerplate ini. Cara kerja teknisnya ada di `docs/guide.md`.
 
 ## Urutan kerja: suara dulu, baru adegan
 
@@ -11,7 +11,7 @@ Aturan untuk setiap video di repo ini. Sebagian lahir dari pengalaman video HBM,
 5. **Bangun adegan** sesuai storyboard di detik-detik itu; animasi penting ditempel ke kalimatnya dengan `cue(n)`.
 6. **Render** potongan, lalu render penuh.
 
-Kenapa: video HBM dibuat adegan dulu, lalu diregangkan 0,6x-1x supaya pas dengan suara. Hasilnya butuh tuning bolak-balik dan bagian yang diperlambat terasa lamban. Dengan suara dulu, adegan langsung dibangun di waktu yang benar.
+Kenapa: cara lama membangun adegan dulu lalu meregangkannya 0,6x-1x supaya pas dengan suara butuh tuning bolak-balik dan bagian yang diperlambat terasa lamban. Dengan suara dulu, adegan langsung dibangun di waktu yang benar.
 
 Adegan dulu (`pnpm voice <video>`) hanya untuk video tanpa narasi, atau kalau visualnya perlu dicoba sebelum naskah pasti. Lihat bagian 6.
 
@@ -22,13 +22,13 @@ Berlaku untuk semua jenis video (penjelas, promo, tutorial). Penonton, gaya, dan
 - Fakta dan alur cerita harus sama dengan sumbernya (artikel, catatan, brief). Jangan menambah fakta yang tidak ada di sumber.
 - Tulis untuk diucapkan: kalimat pendek, maksimal sekitar 10 kata per baris subtitle.
 - Sesuaikan istilah dengan penonton. Untuk penonton umum, istilah teknis dijelaskan dengan bahasa sehari-hari atau dibuang; angka hanya kalau memang perlu.
-- Satu ide inti per video. Kalau topiknya perlu dijelaskan, pakai satu perumpamaan atau gambaran yang terus dipakai dari awal sampai akhir (contoh HBM: "RAM itu meja belajar komputer").
+- Satu ide inti per video. Kalau topiknya perlu dijelaskan, pakai satu perumpamaan atau gambaran yang terus dipakai dari awal sampai akhir (contoh: "RAM itu meja belajar komputer").
 - Struktur: pembuka yang bikin penasaran, penjelasan, lalu penutup yang jelas (kesimpulan, hal positif, atau ajakan). Jangan berhenti menggantung.
 - Logo asli (SVG di `assets/logos/`) hanya kalau mereknya memang dibahas; selain itu tetap generik.
 
 ## 2. Spec dan naskah
 
-`pnpm new <video> "<Judul>"` membuat foldernya (3D clay); tambahkan `--style flat` untuk gaya flat vector ala Kurzgesagt, `--style whiteboard` untuk gaya papan tulis, atau `--style vox` untuk kolase jurnalistik ala Vox (aturan visualnya di `art-direction.md` skill `kurzgesagt-video` / `whiteboard-video` / `vox-video`). Repo ini hanya master; video produksi dan eksperimen gaya dibuat di repo yang memakainya (misalnya `pgk-web-2026`). Lalu tulis `videos/<video>/spec.md` dan setujui dulu. Yang belum jelas, tanyakan; kalau tidak ada jawaban, pakai nilai bawaan:
+`pnpm new <video> "<Judul>"` membuat foldernya (3D clay); tambahkan `--style flat` untuk gaya flat vector ala Kurzgesagt, `--style whiteboard` untuk gaya papan tulis, `--style vox` untuk kolase jurnalistik ala Vox (aturan visualnya di `art-direction.md` skill `kurzgesagt-video` / `whiteboard-video` / `vox-video`), atau `--size 1080x1920` untuk potret 9:16 (khusus 3D). Repo ini hanya master & boilerplate; video produksi dibuat di repo hasil clone atau di repo aplikasi lain (lewat `AM_VIDEOS` ke folder video tujuan). Lalu tulis `videos/<video>/spec.md` dan setujui dulu. Yang belum jelas, tanyakan; kalau tidak ada jawaban, pakai nilai bawaan:
 
 - **Tujuan dan sumber**: apa yang penonton pahami/lakukan setelah menonton, dan sumbernya.
 - **Penonton dan gaya**: siapa yang menonton (bawaan: umum, tanpa latar belakang) dan nada suaranya (bawaan: santai, hangat). Bahasa bawaan Indonesia.
@@ -51,7 +51,7 @@ Sebelum rekam dan sebelum membangun adegan, buat gambaran tiap adegan di `videos
 
 ## 3. Dubbing (ElevenLabs)
 
-- **Satu take per adegan**, bukan per baris. Video HBM direkam 22 take per baris dan nada serta energinya jadi beda-beda antar take.
+- **Satu take per adegan**, bukan per baris. Take terpisah per baris membuat nada serta energinya jadi beda-beda antar baris.
 - Nama file sesuai nomor baris di `cues.js`, dua digit: `vo-05.mp3` (satu baris) atau `vo-12-15.mp3` (baris 12 sampai 15). Semua baris harus masuk ke salah satu take.
 - Saat generate, tulis satu kalimat per baris supaya ada jeda jelas (±0,2 detik). Jeda ini dipakai untuk menemukan awal tiap kalimat.
 - Model Eleven v3/v4. Pakai satu suara dan setting yang sama untuk semua take.
@@ -77,7 +77,7 @@ Sebelum rekam dan sebelum membangun adegan, buat gambaran tiap adegan di `videos
 
 ### Gaya visual (default: 3D clay ala Duolingo; untuk flat lihat skill `kurzgesagt-video`)
 
-Detail dan angka ada di `.agents/skills/learn-3d-video/art-direction.md`; contoh terbaiknya `videos/duolingo/`, bukan `videos/hbm/`.
+Detail dan angka ada di `.agents/skills/learn-3d-video/art-direction.md` (satu objek utama besar per shot; hindari shot lebar penuh properti kecil).
 
 - Satu objek utama per shot, besar (40-60% tinggi frame), kamera dekat. Maksimal 3-5 objek; kalau butuh lebih, pecah jadi dua shot.
 - Latar belakang satu warna cerah (gradien radial CSS), beda warna tiap adegan. Bukan ruangan/kota 3D penuh properti.
@@ -89,14 +89,21 @@ Detail dan angka ada di `.agents/skills/learn-3d-video/art-direction.md`; contoh
 ## 5. Render
 
 - `pnpm lint <video>` harus bersih sebelum render.
-- Selalu tes potongan dulu: `pnpm render <video> --start=0 --end=10 -q draft`.
+- Bottleneck render adalah **capture frame** (seek + WebGL + screenshot di Chrome/SwiftShader), bukan encode. CUDA/NVENC/`--browser-gpu` biasanya **tidak** mempercepat capture di laptop hybrid; encode sudah ~0 s. `--experimental-fast-capture` tidak dipakai (fallback kalau ada WebGL). Biarkan `--workers` di `auto` (jangan paksa naikkan di atas 3; kalibrasi HyperFrames sudah memperhitungkan biaya page WebGL).
+- Iterasi cepat (layout/timing): potongan + draft + fast + 24 fps:
+  - `pnpm render <video> --start=<s> --end=<s> -q draft --fast -f 24`
+  - Preview di browser: tambah `?fast=1` di URL (matikan shadow map WebGL).
+  - Cek layout tanpa video: `pnpm sheet <video>` atau `pnpm snapshot <video>`.
+- `--fast` / `?fast=1` hanya untuk draft: bayangan 3D dimatikan (~40% lebih cepat). Render final **tanpa** `--fast`, default 30 fps, supaya bayangan clay tetap ada.
+- Selalu tes potongan dulu: `pnpm render <video> --start=0 --end=10 -q draft` (tambah `--fast -f 24` saat masih iterasi).
 - Sebelum render, `pnpm sheet <video>`: satu gambar per baris subtitle. Lihat tanpa suara: gambar harus menunjukkan apa yang diucapkan saat itu (tidak mendahului), objek utuh di frame, dan `phone.jpg` masih terbaca di lebar HP.
 - Setelah render, `pnpm qa <video>`: tidak boleh ada FAIL (frame hitam, kilatan putih, lompatan gambar); tiap WARN dilihat dulu.
 - Cek beberapa detik dari file `.srt`: gambar, subtitle, dan suara harus cocok.
-- Render penuh baru setelah potongan aman: `pnpm render <video>`.
+- Render penuh baru setelah potongan aman: `pnpm render <video>` (tanpa `--fast`).
+- Re-render penuh yang sering: `HF_SEGMENTED_CAPTURE=true` + `--resume` memakai ulang segmen yang belum berubah.
 - Render tidak masuk git. Simpan versi final di GitHub Releases. Jangan hapus render lama sebelum yang baru dicek.
 
-## 6. Adegan dulu (cara lama, seperti HBM)
+## 6. Adegan dulu (cara lama)
 
 Kalau adegan sudah dibangun sebelum ada suara, pakai `pnpm voice <video>`. Adegan ditulis di "detik story", lalu tiap baris diregangkan 0,6x-1x supaya pas dengan rekamannya (plus napas 0,7 detik); baris tanpa rekaman diputar 0,68x. Peringatan "butuh kecepatan >1.25x" berarti adegannya terlalu pendek untuk suaranya: perpanjang di `cues.js`/`SCENES`.
 

@@ -15,7 +15,9 @@ import { hyperframes, repo } from "./lib/film-time.mjs"
 
 const problems = []
 const step = (name) => console.log(`\n== ${name}`)
-const node = (args) => spawnSync(process.execPath, args, { cwd: repo, encoding: "utf8" })
+const cleanEnv = { ...process.env }
+delete cleanEnv.AM_VIDEOS
+const node = (args) => spawnSync(process.execPath, args, { cwd: repo, env: cleanEnv, encoding: "utf8" })
 const tracked = spawnSync("git", ["ls-files", "-co", "--exclude-standard"], { cwd: repo, encoding: "utf8" })
   .stdout.split("\n")
   .filter((f) => f && existsSync(join(repo, f)))
@@ -70,7 +72,11 @@ const lint = async (video) => {
 }
 
 step("Lint video")
-const videos = readdirSync(join(repo, "videos"), { withFileTypes: true }).filter((e) => e.isDirectory() && existsSync(join(repo, "videos", e.name, "index.html")))
+const videosDir = join(repo, "videos")
+const videos = existsSync(videosDir)
+  ? readdirSync(videosDir, { withFileTypes: true }).filter((e) => e.isDirectory() && existsSync(join(videosDir, e.name, "index.html")))
+  : []
+if (!videos.length) console.log("0 video (boilerplate)")
 for (const v of videos) await lint(v.name)
 
 step("Template")

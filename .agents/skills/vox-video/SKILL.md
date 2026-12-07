@@ -9,7 +9,7 @@ Same pipeline and rules as the other styles; only the drawing layer differs. Rea
 
 - `docs/panduan.md` (rules, Indonesian, authoritative) and the `learn-3d-video` skill for spec, script, dubbing (`pnpm cues` / `pnpm voice`), render. Everything there applies except its art direction.
 - `art-direction.md` in this folder: the look. Follow it on every scene.
-- Starting point: `template-vox/scenes/intro.js`. Reference: `videos/hbm-vox/` (HBM hook + AI city; logos in `lib/logos.js`).
+- Starting point: `template-vox/scenes/intro.js`.
 
 **Status: living skill.** Update `art-direction.md` (and the template) when the user gives visual feedback; log it under "Feedback log".
 
@@ -58,7 +58,7 @@ export function build({ tl, at, cue, el }) {
 
 - `highlight`, `scribble`, `fitTags` measure text: call them after `append`, with fonts loaded (the template does).
 - Random order (e.g. lighting map dots) must come from `rng(seed)`; never `from: "random"` staggers or `Math.random`.
-- Photos: real photos need a license; AI-generated photos only when the user asks for them. Otherwise draw the "photo" as an illustration inside a polaroid/sticker (see `videos/hbm-vox/scenes/ai-city.js` `dcPhoto`).
+- Photos: real photos need a license; AI-generated photos only when the user asks for them. Otherwise draw the "photo" as an illustration inside a polaroid/sticker.
 - Keep the bottom ~140 px clear (subtitles).
 
 ## Check

@@ -1,6 +1,6 @@
 # Art direction: flat vector (Kurzgesagt-style)
 
-Reference: `videos/hbm-flat/scenes/hook.js` (interior) and `scenes/ai-city.js` (exterior + pan). Target look: Kurzgesagt explainers: rich, glowing, layered flat illustrations on dark saturated backgrounds.
+Target look: Kurzgesagt explainers: rich, glowing, layered flat illustrations on dark saturated backgrounds (both interior scenes and exterior pan shots).
 
 ## Palette and light
 
@@ -41,5 +41,5 @@ Dark saturated base, no black/grey? Every light has glow + pool? At least 4 dept
 
 ## Feedback log
 
-- 2026-12-06: first `hbm-flat` pass judged "masih jauh dari Kurzgesagt" (too plain). Fix: richer environments (window view, shelves, poster, neon, lamp cone, dust), lit gradients + shade bands + rims on every object, foreground silhouettes, character rewrite (cheeks, brows, lids, two-highlight eyes). Face screen-glow reduced after it washed faces out.
+- 2026-12-06: initial calibration pass judged "masih jauh dari Kurzgesagt" (too plain). Fix: richer environments (window view, shelves, poster, neon, lamp cone, dust), lit gradients + shade bands + rims on every object, foreground silhouettes, character rewrite (cheeks, brows, lids, two-highlight eyes). Face screen-glow reduced after it washed faces out.
 - 2026-12-06: phone sheet showed the rooftop logo signs unreadable (brand name ~26 px). Signs enlarged to subtitle size and fitted to content, antenna moved to the roof edge, Anthropic tower lowered to keep its sign clear of the frame top.

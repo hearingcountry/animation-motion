@@ -1,8 +1,0 @@
-@import url("./_shared/base.css");
-
-#stage {
-  background: #120b2e;
-}
-.scene {
-  overflow: hidden;
-}

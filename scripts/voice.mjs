@@ -11,7 +11,7 @@
  */
 import { loadVideo, readTakes, report, round, writeAudio, writeSrt, writeTiming } from "./lib/dubbing.mjs"
 
-const v = await loadVideo(process.argv[2], "Pakai: pnpm voice <folder-video>, contoh: pnpm voice hbm")
+const v = await loadVideo(process.argv[2], "Pakai: pnpm voice <folder-video>, contoh: pnpm voice demo")
 const { CUES, TOTAL } = v
 
 // Breath after each line, in film seconds.

@@ -1,6 +1,6 @@
 # animation-motion
 
-Master untuk video animasi (HyperFrames + GSAP) dengan dubbing ElevenLabs: penjelas, promo, tutorial. Isinya kode bersama, template, skrip, skill dan panduan; video produksi dan eksperimen gaya dibuat di repo yang memakainya.
+Master & boilerplate siap clone untuk video animasi (HyperFrames + GSAP) dengan dubbing ElevenLabs: penjelas, promo, tutorial. Isinya kode bersama (`shared/`), 4 template gaya (`template*/`), skrip CLI, skill agen, dan panduan; folder `videos/` dimulai kosong agar siap dipakai ulang.
 
 | Gaya | Template | Skill |
 |---|---|---|
@@ -9,17 +9,26 @@ Master untuk video animasi (HyperFrames + GSAP) dengan dubbing ElevenLabs: penje
 | Whiteboard, digambar tangan (SVG) | `template-whiteboard/` | `whiteboard-video` |
 | Kolase jurnalistik ala Vox (SVG) | `template-vox/` | `vox-video` |
 
-Video contoh (tanpa render): `videos/hbm` (Kenapa RAM makin mahal di era AI, 3D), `videos/duolingo` (Duolingo: lima menit sehari, 3D), `videos/hbm-flat`, `videos/hbm-whiteboard` dan `videos/hbm-vox` (2 adegan pertama HBM dalam gaya Kurzgesagt, whiteboard dan Vox).
-
 ## Mulai
 
 Butuh Node 22+, pnpm, dan ffmpeg (`winget install Gyan.FFmpeg`).
 
 ```bash
 pnpm install
-pnpm preview hbm        # buka studio HyperFrames
-pnpm render hbm         # render MP4 ke videos/hbm/renders/
+pnpm new demo "Judul video"         # buat video baru di videos/demo/
+pnpm preview demo                   # buka studio HyperFrames
+pnpm render demo --start=0 --end=10 -q draft --fast -f 24  # tes potongan cepat
+pnpm render demo                    # render MP4 penuh ke videos/demo/renders/
 ```
+
+Untuk memakai repo ini sebagai master bagi folder video di repo lain (misalnya `apps/web/public/learn-3d`):
+
+```bash
+AM_VIDEOS=../repo-lain/public/videos pnpm lint <video>
+AM_VIDEOS=../repo-lain/public/videos pnpm render <video> --start=0 --end=10 -q draft --fast -f 24
+```
+
+Untuk format potret 9:16 (Shorts/Reels/TikTok, gaya 3D), tambahkan `--size 1080x1920` pada `pnpm new`.
 
 ## Perintah
 
@@ -32,9 +41,10 @@ pnpm render hbm         # render MP4 ke videos/hbm/renders/
 | `pnpm preview <video>` | Studio untuk melihat dan scrub video |
 | `pnpm lint <video>` | Cek komposisi |
 | `pnpm cues <video>` | Suara dulu: ambil waktu tiap kalimat dari rekaman, tulis ke `cues.js` |
-| `pnpm voice <video>` | Adegan dulu (cara lama, HBM): regangkan video agar pas dengan rekaman |
+| `pnpm voice <video>` | Adegan dulu (cara lama): regangkan video agar pas dengan rekaman |
 | `pnpm render <video>` | Render penuh |
-| `pnpm render <video> --start=0 --end=10 -q draft` | Render potongan untuk tes |
+| `pnpm render <video> --start=0 --end=10 -q draft --fast -f 24` | Render potongan draft cepat tanpa shadow WebGL |
+| `pnpm snapshot <video>` | Tangkap frame still tertentu tanpa render penuh |
 | `pnpm storyboard <video>` | Lembar storyboard per adegan (sketsa + naskah + shot/kamera/aksi) dari `storyboard.js`, sebelum build |
 | `pnpm sheet <video> [--to=detik]` | Beat sheet: satu gambar per baris subtitle + versi lebar HP, tanpa render |
 | `pnpm qa <video> [file.mp4]` | Cek render: frame hitam/putih/diam, lompatan gambar, loudness, sunyi panjang |

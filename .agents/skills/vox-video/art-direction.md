@@ -1,6 +1,6 @@
 # Art direction: Vox-style collage
 
-Journalistic explainer: the frame is a desk of evidence (clippings, charts, maps, photos) that the camera moves across while the narrator connects the dots. Reference: `videos/hbm-vox/`.
+Journalistic explainer: the frame is a desk of evidence (clippings, charts, maps, photos) that the camera moves across while the narrator connects the dots.
 
 ## Desk and paper
 
@@ -31,4 +31,4 @@ Does every sentence have visible evidence? Is the highlighted/circled word the o
 
 ## Feedback log
 
-- 2026-12-06: first test (HBM hook + AI city) built without photos; dot map lit order randomized (was scanning top to bottom); chart y-axis starts at Rp1 jt so the rise reads. User approved the style as a template.
+- 2026-12-06: initial calibration test built without photos; dot map lit order randomized (was scanning top to bottom); chart y-axis starts at Rp1 jt so the rise reads. User approved the style as a template.

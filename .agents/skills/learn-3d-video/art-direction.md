@@ -1,6 +1,6 @@
 # Art direction: clay 3D (Duolingo-style)
 
-Default look for every video unless its spec says otherwise. Reference build: `videos/duolingo/` (`scenes/hook.js`, `scenes/owl-closeup.js`, `scenes/globe.js`, `lib/owl.js`). `videos/hbm/` uses the same engine but reads worse because of wide shots full of small objects; do not copy its framing.
+Default look for every video unless its spec says otherwise: tight framing with one big hero per shot; avoid wide shots full of small objects.
 
 ## Framing: one hero per shot
 
