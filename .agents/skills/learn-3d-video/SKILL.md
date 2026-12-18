@@ -7,7 +7,7 @@ description: Build a new video in this repo (HyperFrames + three.js + GSAP, Elev
 
 Rules (Indonesian, authoritative): `docs/panduan.md`. How the pieces fit: `docs/guide.md`. Templates under `template*/` are the starting points: each video decides its own audience, tone, length and look in its spec.
 
-Flat vector / Kurzgesagt-style, whiteboard and Vox videos use the same pipeline below but scaffold with `--style flat` / `--style whiteboard` / `--style vox` and follow `.agents/skills/kurzgesagt-video/` / `whiteboard-video/` / `vox-video/` for drawing and look.
+Flat vector / Kurzgesagt-style, whiteboard, Vox, cozy anime ASMR, and 3D cel-shaded toon videos scaffold with `--style flat` / `--style whiteboard` / `--style vox` / `--style asmr` / `--style toon` and follow `.agents/skills/kurzgesagt-video/` / `whiteboard-video/` / `vox-video/` / `anime-asmr-video/` / `toon-3d-video/` for drawing and look.
 
 `<video>` is the folder name under `videos/` (kebab-case, short). All commands run from the repo root.
 

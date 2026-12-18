@@ -15,11 +15,15 @@ shared/                 source of truth for code every video uses
   lib/board.js          whiteboard: paper board, marker strokes, handwriting, hand that follows the pen (SVG)
   lib/storyboard.js     pencil sketch helpers + sheet layout for `pnpm storyboard` (not used in films)
   lib/vox.js            Vox collage: paper desk + grain, clippings, highlighter, scribbles, tags, charts, dot map (SVG)
-  vendor/               three.js, GSAP, Nunito fonts
+  lib/asmr.js           cozy anime ASMR: warm sunlit grade, deterministic film grain, vignette, Ken Burns, riverside placeholder
+  lib/toon.js           3D cel-shaded toon: stepped gradient ramps, sepia ink outlines, water/steam shaders, ember light, GLB loader
+  vendor/               three.js, GLTFLoader, BufferGeometryUtils, RoundedBoxGeometry, GSAP, fonts
 template/               blank 3D video copied by `pnpm new`
 template-flat/          blank flat (SVG) video copied by `pnpm new ... --style flat`
 template-whiteboard/    blank whiteboard video copied by `pnpm new ... --style whiteboard`
 template-vox/           blank Vox collage video copied by `pnpm new ... --style vox`
+template-asmr/          blank 9:16 cozy anime ASMR video copied by `pnpm new ... --style asmr` (`pnpm clips` syncs `assets/clips/`)
+template-toon/          blank 3D cel-shaded toon video copied by `pnpm new ... --style toon`
 videos/<video>/          created by `pnpm new <video>` (starts empty with .gitkeep; or set AM_VIDEOS for another repo)
   index.html            #stage, one <section id="s-<scene>"> per scene, voice markers
   main.js               SCENES, WIPES, mountFilm(), window.__timelines registration

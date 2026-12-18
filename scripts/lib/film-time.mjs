@@ -44,15 +44,16 @@ export async function loadFilm(video) {
     }
     return s
   }
-  const cues = cuesMod.CUES.map(([start, end, text], i) => ({ n: i + 1, start: toFilm(start), end: toFilm(end), text }))
+  const cues = (cuesMod.CUES ?? []).map(([start, end, text], i) => ({ n: i + 1, start: toFilm(start), end: toFilm(end), text }))
+  const sceneTimes = (cuesMod.SCENE_TIMES ?? []).map(([start, duration], i) => ({ n: i + 1, start: toFilm(start), end: toFilm(start + duration) }))
   const cuts = readCuts(dir, cuesMod).map(toFilm)
-  return { dir, film, cues, cuts, toFilm }
+  return { dir, film, cues, sceneTimes, cuts, toFilm }
 }
 
-// Wipe/cut times in story seconds: SCENE_TIMES starts (voice-first videos) or the WIPES literal in main.js.
+// Wipe/cut times in story seconds: SCENE_TIMES starts (voice-first & hard-cut clip videos) or the WIPES literal in main.js.
 function readCuts(dir, cuesMod) {
   const main = readFileSync(join(dir, "main.js"), "utf8")
-  if (/SCENE_TIMES\.slice\(1\)/.test(main) && cuesMod.SCENE_TIMES) return cuesMod.SCENE_TIMES.slice(1).map(([start]) => start)
+  if (/\bSCENE_TIMES\b/.test(main) && cuesMod.SCENE_TIMES?.length > 1) return cuesMod.SCENE_TIMES.slice(1).map(([start]) => start)
   const block = main.match(/const WIPES\s*=\s*\[([\s\S]*?)\n\]/)
   if (!block) return []
   return [...block[1].matchAll(/\[\s*([\d.]+)\s*,/g)].map((m) => Number(m[1]))

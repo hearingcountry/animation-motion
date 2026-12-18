@@ -22,13 +22,14 @@ import { hyperframes, loadFilm, option, repo } from "./lib/film-time.mjs"
 
 const [video, ...rest] = process.argv.slice(2)
 if (!video) throw new Error("Pakai: pnpm sheet <video> [--from=detik] [--to=detik] [--out=folder]")
-const { dir, film, cues } = await loadFilm(video)
+const { dir, film, cues, sceneTimes } = await loadFilm(video)
 const from = Number(option(rest, "from") ?? 0)
 const to = Number(option(rest, "to") ?? film)
 const out = option(rest, "out") ?? join(tmpdir(), "animation-motion", video, "sheet")
 
-const beats = cues.map((c) => ({ ...c, at: Math.round(((c.start + c.end) / 2) * 1000) / 1000 })).filter((b) => b.at >= from && b.at <= to)
-if (!beats.length) throw new Error(`Tidak ada baris subtitle di antara ${from}s dan ${to}s`)
+const source = cues.length ? cues : sceneTimes.map((s) => ({ n: s.n, start: s.start, end: s.end, text: `Shot ${s.n}` }))
+const beats = source.map((c) => ({ ...c, at: Math.round(((c.start + c.end) / 2) * 1000) / 1000 })).filter((b) => b.at >= from && b.at <= to)
+if (!beats.length) throw new Error(`Tidak ada baris subtitle atau shot di antara ${from}s dan ${to}s`)
 
 const sync = spawnSync(process.execPath, [join(repo, "scripts", "sync-shared.mjs"), video], { stdio: "inherit" })
 if (sync.status !== 0) process.exit(sync.status ?? 1)

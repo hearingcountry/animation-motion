@@ -80,7 +80,7 @@ if (!videos.length) console.log("0 video (boilerplate)")
 for (const v of videos) await lint(v.name)
 
 step("Template")
-for (const style of ["3d", "flat", "whiteboard", "vox"]) {
+for (const style of ["3d", "flat", "whiteboard", "vox", "asmr", "toon"]) {
   const video = `zz-verify-${style}`
   const dir = join(repo, "videos", video)
   rmSync(dir, { recursive: true, force: true })

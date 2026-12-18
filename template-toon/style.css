@@ -1,0 +1,21 @@
+@import url("./_shared/base.css");
+
+/* 1. Intro: sunlit forest river gouache backdrop */
+#s-intro .bg {
+  background:
+    radial-gradient(ellipse at 25% 18%, rgba(255, 241, 189, 0.72) 0%, rgba(255, 241, 189, 0) 46%),
+    linear-gradient(180deg, #4b876a 0%, #6ba884 36%, #2c6d73 68%, #1d4c57 100%);
+}
+.title {
+  position: absolute;
+  left: 50%;
+  top: 84px;
+  translate: -50% 0;
+  font-size: 80px;
+  font-weight: 900;
+  color: #fffaf0;
+  text-shadow:
+    0 4px 0 #2a1f1d,
+    0 10px 24px rgba(24, 34, 30, 0.35);
+  white-space: nowrap;
+}

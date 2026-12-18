@@ -28,7 +28,7 @@ Berlaku untuk semua jenis video (penjelas, promo, tutorial). Penonton, gaya, dan
 
 ## 2. Spec dan naskah
 
-`pnpm new <video> "<Judul>"` membuat foldernya (3D clay); tambahkan `--style flat` untuk gaya flat vector ala Kurzgesagt, `--style whiteboard` untuk gaya papan tulis, `--style vox` untuk kolase jurnalistik ala Vox (aturan visualnya di `art-direction.md` skill `kurzgesagt-video` / `whiteboard-video` / `vox-video`), atau `--size 1080x1920` untuk potret 9:16 (khusus 3D). Repo ini hanya master & boilerplate; video produksi dibuat di repo hasil clone atau di repo aplikasi lain (lewat `AM_VIDEOS` ke folder video tujuan). Lalu tulis `videos/<video>/spec.md` dan setujui dulu. Yang belum jelas, tanyakan; kalau tidak ada jawaban, pakai nilai bawaan:
+`pnpm new <video> "<Judul>"` membuat foldernya (3D clay); tambahkan `--style flat` untuk gaya flat vector ala Kurzgesagt, `--style whiteboard` untuk gaya papan tulis, `--style vox` untuk kolase jurnalistik ala Vox, `--style asmr` untuk gaya cozy anime ASMR potret 9:16 tanpa narasi (`pnpm clips`), `--style toon` untuk gaya 3D cel-shaded toon / diorama anime (aturan visualnya di `art-direction.md` masing-masing skill), atau `--size 1080x1920` untuk potret 9:16 (`3d`, `toon`, dan bawaan `asmr`). Repo ini hanya master & boilerplate; video produksi dibuat di repo hasil clone atau di repo aplikasi lain (lewat `AM_VIDEOS` ke folder video tujuan). Lalu tulis `videos/<video>/spec.md` dan setujui dulu. Yang belum jelas, tanyakan; kalau tidak ada jawaban, pakai nilai bawaan:
 
 - **Tujuan dan sumber**: apa yang penonton pahami/lakukan setelah menonton, dan sumbernya.
 - **Penonton dan gaya**: siapa yang menonton (bawaan: umum, tanpa latar belakang) dan nada suaranya (bawaan: santai, hangat). Bahasa bawaan Indonesia.

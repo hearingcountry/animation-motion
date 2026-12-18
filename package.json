@@ -16,6 +16,7 @@
     "render": "node scripts/hf.mjs render",
     "snapshot": "node scripts/hf.mjs snapshot",
     "cues": "node scripts/cues.mjs",
+    "clips": "node scripts/clips.mjs",
     "voice": "node scripts/voice.mjs",
     "storyboard": "node scripts/storyboard.mjs",
     "sheet": "node scripts/sheet.mjs",
